@@ -12,6 +12,4 @@ include_fragments = true
 exclude_path = ["target", "node_modules", ".git"]
 exclude = [
   "^mailto:",
-  "^https://t\.me/",
-  "^https://www\.instagram\.com/",
 ]
