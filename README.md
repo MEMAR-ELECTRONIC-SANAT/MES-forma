@@ -1,91 +1,112 @@
-<!-- MES visual identity -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MEMAR-ELECTRONIC-SANAT/Altium-Library/main/Images/GitHub-Assets/MES-Divider.svg" alt="MES Divider" width="100%" />
+  <img src="Images/GitHub-Assets/MES-Divider.svg" width="100%" alt="MES Divider">
 </p>
 
 <div dir="rtl" align="right">
 
 # MES-forma
-### موتور سبک و مستقل مدل‌سازی سه‌بعدی برای عامل‌های هوش مصنوعی
+### موتور سبک مدل‌سازی سه‌بعدی مبتنی بر Rust برای گردش‌کارهای هوش مصنوعی
 
 **معمار الکترونیک صنعت | MEMAR ELECTRONIC SANAT (MES)**  
 همراه شما در مسیر طراحی و ساخت مدارهای مطمئن
 
-[مخزن MES-forma](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma) · [پروژه اصلی Forma](https://github.com/wrong-nebula/forma) · [مستندات پروژه](https://github.com/wrong-nebula/forma/tree/main/docs)
+[مخزن MES-forma](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma) · [پروژه اصلی Forma](https://github.com/wrong-nebula/forma) · [مستندات فنی](docs/README.md)
+
+**شاخه مستندشده:** `main`
 
 </div>
 
 <p align="center">
-  <img src="assets/readme_hero.png" alt="Forma — موتور مدل‌سازی سه‌بعدی مبتنی بر Rust برای AI Agents" width="100%" />
+  <img src="assets/readme_hero.png" width="100%" alt="Forma 3D modeling engine">
 </p>
 
 <div dir="rtl" align="right">
 
-## معرفی پروژه
+## ۱. معرفی پروژه
 
-**Forma** یک موتور مدل‌سازی هندسی سه‌بعدی است که با زبان برنامه‌نویسی **Rust** توسعه داده شده و برای استفاده در ابزارهای هوش مصنوعی، Agentها و گردش‌کارهای خودکار طراحی شده است.
+**Forma** یک موتور مدل‌سازی هندسی سه‌بعدی است که با زبان **Rust** توسعه یافته و برای عامل‌های هوش مصنوعی (AI Agents)، اتوماسیون، محیط‌های ابری، CI و ابزارهای توسعه طراحی شده است. این موتور بدون نیاز به رابط گرافیکی دسکتاپ یا GPU می‌تواند مدل‌های مش چندوجهی (Polygon Mesh) را ایجاد، ویرایش، تحلیل و صادر کند.
 
-این پروژه قابلیت‌هایی مانند ساخت و ویرایش مش‌های سه‌بعدی (3D Mesh)، انجام عملیات هندسی و Boolean، بررسی توپولوژی و یکپارچگی مش، تولید تصاویر پیش‌نمایش و خروجی گرفتن در قالب‌های متداول سه‌بعدی و CAD را در قالب یک ابزار سبک و قابل اجرا بدون رابط گرافیکی دسکتاپ ارائه می‌کند.
+هسته پروژه از طریق زبان توصیفی **Forma-Pipe** کنترل می‌شود. در این زبان، مدل با دستورهای قابل خواندن و زنجیره‌ای ساخته می‌شود؛ برای مثال:
 
-یکی از اهداف اصلی Forma کاهش وابستگی گردش‌کارهای خودکار به اجرای Blender در حالت Headless و اسکریپت‌نویسی شکننده با `bpy` است. در عوض، مدل با زبان توصیفی و زنجیره‌ای **Forma-Pipe** تعریف می‌شود و موتور، عملیات هندسی را اجرا می‌کند.
+```forma
+units("mm")
+plate = box(40, 25, 4)
+  | bevel(vertical, 1.0, segs=3)
+  | cut(cyl(3, 8), at=[(-12, 0, 0), (12, 0, 0)])
+```
 
-> این مخزن نسخه Fork شده پروژه اصلی است. حفظ نام، مجوز و انتساب پدیدآورنده اصلی بخشی از این انتشار است؛ هرگونه توسعه یا تغییر اختصاصی MES باید به‌صورت روشن از کد و قابلیت‌های بالادستی تفکیک و مستند شود.
+این نمونه یک صفحه ۴۰×۲۵ میلی‌متری با ضخامت ۴ میلی‌متر، لبه‌های پخ‌خورده و دو سوراخ ایجاد می‌کند. برای اطمینان از صحت نحو و محدودیت هر عملگر، مرجع نسخه نصب‌شده را با `forma spec` دریافت کنید.
 
-## قابلیت‌ها
+> این مخزن Fork پروژه اصلی [wrong-nebula/forma](https://github.com/wrong-nebula/forma) است. قابلیت‌های بالادستی باید از توسعه‌ها و تغییرات اختصاصی MES تفکیک شوند. حفظ مجوز، اعلان‌های حقوقی و انتساب پروژه اصلی ضروری است.
 
-- **زبان توصیفی Forma-Pipe:** تعریف مدل با زنجیره‌ای از عملیات مانند `box | bevel | shell | cut` و انتخاب‌گرهای معنایی برای لبه‌ها و سطوح، بدون اتکا به شماره‌گذاری شکننده رأس‌ها.
-- **هسته هندسی مبتنی بر Rust:** ساخت و پردازش مش‌های چندوجهی با دقت محاسباتی بالا و پشتیبانی از عملیات Boolean و کنترل شرایط Manifold.
-- **ابزارهای مدل‌سازی:** ساخت Primitiveها، برش و اتصال هندسی، Bevel، Shell، Subdivision، Loft، Sweep، Thread و الگوهای تکرار خطی و شعاعی.
-- **تحلیل هندسی و کنترل کیفیت:** بررسی فاصله قطعات، مقاطع دوبعدی، ویژگی‌های هندسی، ضخامت دیواره و تشخیص برخی ایرادهای ساختاری مدل.
-- **رندر بدون GPU:** تولید تصویر پیش‌نمایش از نماهای مختلف و ترسیم نقشه فنی برداری SVG بدون نیاز به کارت گرافیک.
-- **ورودی و خروجی متنوع:** پشتیبانی از قالب‌هایی مانند GLB، GLTF، OBJ، STL، 3MF، STEP، SVG و PNG؛ پشتیبانی از فایل BLEND از طریق پل اختیاری Blender.
-- **رابط‌های مناسب اتوماسیون:** ارائه ابزار خط فرمان (CLI)، بسته WebAssembly، کتابخانه JavaScript/TypeScript و سرور MCP.
-- **قابل استفاده در محیط‌های محدود:** نسخه WASM و فایل‌های اجرایی Native برای استفاده در مرورگر، Edge، سرور، محیط‌های ابری و محیط‌های بدون دسترسی شبکه.
+## ۲. قابلیت‌ها
 
-## معماری و اجزای اصلی
+- **Forma-Pipe:** زبان توصیفی برای تعریف قطعات و زنجیره عملیات هندسی.
+- **هسته Rust:** محاسبات هندسی و پردازش مش با کنترل ناوردایی‌های توپولوژیک.
+- **عملیات مدل‌سازی:** Primitiveها، Boolean، Bevel، Shell، Subdivision، Loft، Sweep، Thread و Pattern.
+- **اعتبارسنجی:** کنترل Watertightness، لبه‌های Non-Manifold، حجم، ابعاد، مقاطع و فاصله قطعات.
+- **پیش‌نمایش بدون GPU:** تولید PNG چندنما و نقشه SVG.
+- **قالب‌های تبادل:** GLB، OBJ، STL، 3MF، STEP، SVG و PNG؛ خروجی BLEND از طریق پل Blender محلی.
+- **روش‌های اجرا:** Native CLI، بسته npm مبتنی بر WASM، API جاوااسکریپت و سرور MCP.
+- **اتوماسیون:** قابلیت استفاده در Agentها، اسکریپت‌ها، CI و محیط‌های فاقد رابط گرافیکی.
 
-| جزء | کاربرد |
-|---|---|
-| Forma Core | هسته محاسبات هندسی و پردازش مش |
-| Forma-Pipe | زبان توصیفی برای تعریف مدل و زنجیره عملیات |
-| CLI | اجرای فرمان‌ها، ساخت مدل، بررسی و خروجی گرفتن |
-| WebAssembly (WASM) | اجرای موتور در محیط‌های سازگار با WASM |
-| forma-3d | بسته npm برای استفاده در JavaScript و TypeScript |
-| forma-mcp | فراهم‌کردن ابزارهای مدل‌سازی برای کلاینت‌های MCP |
-| forma-server | سرور HTTP اختیاری برای اجرای پردازش‌ها به‌صورت سرویس |
+### محدودیت مهم خروجی CAD
 
-## کاربردهای پیشنهادی
+Forma یک موتور هندسی مش‌محور است و جایگزین کامل یک سامانه CAD پارامتریک مبتنی بر سطوح تحلیلی یا NURBS نیست. خروجی STEP این پروژه را نباید بدون بررسی، معادل مدل STEP دارای سطوح دقیق تحلیلی دانست. برای قطعاتی که تلرانس، رزوه استاندارد، سطوح آب‌بندی یا انطباق مکانیکی دقیق دارند، خروجی باید در نرم‌افزار CAD مقصد بررسی شود.
 
-- تولید خودکار قطعات مکانیکی و محفظه‌های الکترونیکی
-- طراحی اولیه قطعات و متعلقات پروژه‌های سخت‌افزاری
-- ساخت مدل‌های سه‌بعدی برای نمونه‌سازی و چاپ سه‌بعدی
-- تولید فایل‌های قابل استفاده در نرم‌افزارهای CAD و ابزارهای نمایش سه‌بعدی
-- اتصال عامل‌های هوش مصنوعی به گردش‌کارهای مدل‌سازی و پردازش هندسی
-- تولید پیش‌نمایش و نقشه‌های فنی برای مستندسازی پروژه‌ها
+## ۳. روش‌های مختلف استفاده
 
-**توجه:** Forma یک موتور هندسی و ابزار تولید مدل است؛ جایگزین کامل یک محیط CAD پارامتریک یا نرم‌افزار جامع طراحی مکانیکی محسوب نمی‌شود. همچنین خروجی STEP این پروژه بر اساس توضیحات بالادستی از سطوح صفحه‌ای چندوجهی ساخته می‌شود و نباید آن را معادل مدل STEP دارای سطوح تحلیلی و NURBS در نظر گرفت.
+### روش A — اجرای سریع با npm و WebAssembly
 
-## شروع سریع
+این روش برای شروع سریع و سیستم‌هایی که نمی‌خواهند Rust را نصب کنند مناسب است.
 
-### روش اول: استفاده از نسخه npm و WebAssembly
+**پیش‌نیاز:** Node.js نسخه ۱۸ یا جدیدتر و npm/npx.
 
-برای اجرای سریع بدون ساخت نسخه Native، به Node.js و npm نیاز دارید:
+بررسی نسخه:
 
 ```bash
-npx -y forma-3d eval --strict --out part.glb --render part.png --draw part.svg <<'EOF'
-part = box(40, 25, 4)
-  | cut(cyl(5, 8))
+node --version
+npm --version
+```
+
+اجرای مستقیم CLI بدون نصب سراسری:
+
+```bash
+npx -y forma-3d --version
+npx -y forma-3d spec
+```
+
+ساخت یک قطعه و تولید خروجی:
+
+```bash
+npx -y forma-3d eval --strict --unit mm \
+  --out bracket.glb \
+  --render bracket.png \
+  --draw bracket.svg <<'EOF'
+units("mm")
+bracket = box(40, 25, 4)
+  | bevel(vertical, 1, segs=3)
+  | cut(cyl(3, 8), at=[(-12, 0, 0), (12, 0, 0)])
 EOF
 ```
 
-این نمونه یک قطعه مکعب‌مستطیلی ایجاد می‌کند، یک سوراخ استوانه‌ای در آن می‌سازد و خروجی‌های GLB، PNG و SVG تولید می‌کند. واحد پیش‌فرض موتور متر است؛ برای طراحی مکانیکی می‌توانید واحد را صریحاً روی میلی‌متر تنظیم کنید.
+فایل‌های خروجی:
+- `bracket.glb`: مدل سه‌بعدی
+- `bracket.png`: پیش‌نمایش چهارنما
+- `bracket.svg`: نقشه فنی سه‌نمای ارتوگرافیک
 
-### روش دوم: ساخت نسخه Native از سورس
+برای نصب دائمی CLI (اختیاری):
 
-پیش‌نیازها:
-- Git
-- Rust و Cargo
-- ابزارهای ساخت متناسب با سیستم‌عامل
+```bash
+npm install -g forma-3d
+forma --version
+```
+
+### روش B — ساخت نسخه Native با Rust
+
+این روش برای توسعه، اجرای مکرر، دسترسی مستقیم به فایل‌های محلی و استفاده از باینری Native مناسب است.
+
+**پیش‌نیازها:** Git، Rust و Cargo.
 
 ```bash
 git clone https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma.git
@@ -93,22 +114,152 @@ cd MES-forma
 cargo build --release
 ```
 
-پس از ساخت، فایل اجرایی در مسیر `target/release/` قرار می‌گیرد. برای دریافت آخرین تغییرات پروژه اصلی، تاریخچه و شاخه‌های مخزن بالادستی را نیز بررسی کنید.
-
-### نمونه اجرای CLI
+پس از ساخت، باینری‌ها در مسیر `target/release/` قرار می‌گیرند. برای اجرای نسخه اصلی CLI:
 
 ```bash
-forma spec
-forma eval --strict --out part.glb script.forma
-forma render --out preview.png script.forma
-forma draw --out blueprint.svg script.forma
-forma inspect part.stl
-forma lint --json script.forma
+./target/release/forma --version
+./target/release/forma spec
 ```
 
-## اتصال به ابزارهای هوش مصنوعی از طریق MCP
+در Windows نام فایل اجرایی معمولاً پسوند `.exe` دارد.
 
-Forma می‌تواند به‌عنوان یک MCP Server در کلاینت‌های سازگار استفاده شود. نمونه پیکربندی:
+### روش C — استفاده از CLI برای فایل‌های پروژه
+
+یک فایل متنی با پسوند `.forma` بسازید؛ برای مثال `enclosure.forma`:
+
+```forma
+units("mm")
+
+body = box(60, 40, 20, z0=0)
+  | bevel(vertical, 2, segs=3)
+  | shell(2, open_top=true)
+
+hole_tool = cyl(2.5, 30)
+body = body
+  | cut(hole_tool, at=[(-20, 0, 10), (20, 0, 10)])
+```
+
+فرمان‌های متداول:
+
+```bash
+forma eval --strict enclosure.forma
+forma eval --strict --out enclosure.glb enclosure.forma
+forma render --out preview.png enclosure.forma
+forma draw --out blueprint.svg enclosure.forma
+forma lint --json enclosure.forma
+forma spec --topic curves
+forma spec --gbnf
+forma inspect enclosure.glb
+```
+
+**نکته اسمبلی چندقطعه‌ای:** اگر اسکریپت چند قطعه نام‌گذاری‌شده تولید می‌کند، برای خروجی گرفتن از تمام قطعات از `--scene` استفاده کنید. در حالت پیش‌فرض ممکن است فقط آخرین قطعه تغییر‌یافته صادر شود.
+
+```bash
+forma eval --strict --scene \
+  --out assembly.glb --render assembly.png \
+  --draw assembly.svg assembly.forma
+```
+
+### روش D — استفاده در JavaScript و TypeScript
+
+بسته `forma-3d` رابط‌های برنامه‌نویسی برای بارگذاری موتور WASM، ارزیابی کد و تولید خروجی فراهم می‌کند.
+
+نصب در پروژه:
+
+```bash
+npm install forma-3d
+```
+
+نمونه حداقلی Node.js:
+
+```javascript
+import { evalPipe, exportMesh, renderPng } from "forma-3d";
+import { writeFile } from "node:fs/promises";
+
+const code = `
+  units("mm")
+  part = box(30, 20, 4) | cut(cyl(3, 8))
+`;
+
+const observation = await evalPipe(code, { strict: true });
+console.log(observation.text);
+
+const glb = await exportMesh(code, "glb");
+await writeFile("part.glb", glb);
+
+const png = await renderPng(code, 512);
+await writeFile("part.png", png);
+```
+
+برای امضای دقیق توابع و گزینه‌ها، به [مرجع API](docs/reference/apis.md) مراجعه کنید. در مرورگر و Edge باید از entry point سازگار با محیط Web استفاده شود؛ APIهای فایل محلی Node.js را نباید در مرورگر فرض کرد.
+
+### روش E — استفاده از Docker و سرویس HTTP
+
+مخزن دارای مسیر ساخت سرویس HTTP اختیاری و Dockerfile است. این روش برای ارائه پردازش مدل به چند کلاینت یا اتصال به سامانه‌های دیگر مناسب است؛ اما با MCP یکسان نیست.
+
+ابتدا Dockerfile و راهنمای استقرار را بررسی کنید:
+
+```bash
+docker build -t mes-forma .
+docker run --rm -p 8080:8080 mes-forma
+```
+
+در صورت فعال بودن سرویس، سلامت آن را بررسی کنید:
+
+```bash
+curl http://127.0.0.1:8080/health
+```
+
+مسیرهای HTTP و پارامترهای دقیق را از [راهنمای استقرار](docs/how-to/deploy-http-server.md) و [مرجع API](docs/reference/apis.md) بررسی کنید. اگر image پیش‌فرض یا Dockerfile شاخه انتخابی شما متفاوت است، دستورهای بالا را بدون بررسی تنظیمات آن شاخه اجرا نکنید.
+
+## ۴. آموزش اتصال به ابزارهای هوش مصنوعی از طریق MCP
+
+### MCP چیست؟
+
+**Model Context Protocol (MCP)** یک پروتکل استاندارد برای در اختیار قرار دادن ابزارها و منابع نرم‌افزاری به مدل‌های هوش مصنوعی است. در این معماری، کلاینت هوش مصنوعی به یک MCP Server متصل می‌شود و ابزارهای تعریف‌شده در سرور را فراخوانی می‌کند.
+
+Forma یک MCP Server با انتقال **STDIO** و پیام‌های **JSON-RPC 2.0** ارائه می‌کند. این پیاده‌سازی یک MCP Server محلی است؛ بنابراین نباید آن را به‌عنوان MCP مبتنی بر HTTP یا سرویس عمومی اینترنتی معرفی کرد.
+
+### معماری اتصال
+
+```text
+AI Client / Agent
+       |
+       | MCP over STDIO
+       | JSON-RPC 2.0
+       v
+Forma MCP Server
+(forma-3d-mcp / forma-mcp)
+       |
+       v
+Forma Engine (Rust / WASM)
+       |
+       +---- Forma-Pipe evaluation
+       +---- Geometry inspection
+       +---- Transaction control
+       +---- Export / Preview
+```
+
+### چهار ابزار اصلی MCP
+
+| نام ابزار | کاربرد | ورودی‌های مهم |
+|---|---|---|
+| `eval` | اجرای اسکریپت Forma-Pipe و ساخت یا ویرایش مدل | `code`، `strict`، `out`، `scene` |
+| `inspect` | مشاهده وضعیت هندسه، بررسی قطعه یا lint | `part`، `lint`، `topic` |
+| `tx` | مدیریت checkpoint، بازگشت و undo | `action`، `tag` |
+| `export` | صدور فایل و تصویر از مدل موجود در Session | `path` یا `paths`، `scene`، `view` |
+
+- `eval` به‌صورت پیش‌فرض `strict=true` دارد و در صورت شکست بررسی‌های سخت‌گیرانه، تغییر نامعتبر را بازگردانی می‌کند.
+- `inspect` بدون پارامتر، وضعیت صحنه را می‌خواند؛ با `part` یک قطعه مشخص و با `lint=true` گزارش کنترل کیفیت را ارائه می‌کند.
+- `tx` از `checkpoint`، `rollback`، `undo` و `reset` پشتیبانی می‌کند.
+- `export` می‌تواند فایل‌هایی مانند GLB، STEP، 3MF، STL، OBJ، SVG، PNG و BLEND (با وجود Blender محلی) تولید کند.
+- برای اسمبلی چندقطعه‌ای، `scene=true` را فعال کنید.
+
+### روش ۱: اتصال با npx (بدون کامپایل Rust)
+
+در این روش Node.js و دسترسی به npm برای دریافت بسته لازم است. نیازی به نصب سراسری Forma نیست.
+
+پیکربندی عمومی MCP:
 
 ```json
 {
@@ -121,58 +272,305 @@ Forma می‌تواند به‌عنوان یک MCP Server در کلاینت‌ه
 }
 ```
 
-پس از نصب و پیکربندی، ابزارهای Forma می‌توانند برای ارزیابی اسکریپت مدل‌سازی، بررسی هندسه، مدیریت تراکنش‌ها و دریافت خروجی در اختیار Agent قرار بگیرند. جزئیات گزینه‌ها و تنظیمات هر کلاینت در راهنمای رسمی پروژه آمده است.
+این پیکربندی را در فایل تنظیمات MCP کلاینت سازگار قرار دهید. مسیر فایل تنظیمات به برنامه و سیستم‌عامل بستگی دارد.
 
-## مستندات و منابع
+### روش ۲: اتصال به باینری Native
 
-| موضوع | پیوند |
+ابتدا پروژه را بسازید:
+
+```bash
+cargo build --release
+```
+
+سپس مسیر مطلق باینری `forma-mcp` را در تنظیمات کلاینت وارد کنید:
+
+```json
+{
+  "mcpServers": {
+    "forma": {
+      "command": "/absolute/path/to/MES-forma/target/release/forma-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+در Windows مسیر باینری را با مسیر واقعی `forma-mcp.exe` جایگزین کنید. استفاده از مسیر مطلق، خطاهای ناشی از Working Directory را کاهش می‌دهد.
+
+### نمونه پیکربندی برای Codex
+
+در فایل پیکربندی TOML کلاینت Codex:
+
+```toml
+[mcp_servers.forma]
+command = "npx"
+args = ["-y", "-p", "forma-3d", "forma-3d-mcp"]
+```
+
+برای نسخه Native:
+
+```toml
+[mcp_servers.forma]
+command = "/absolute/path/to/target/release/forma-mcp"
+args = []
+```
+
+### نمونه پیکربندی برای Claude Code
+
+با CLI:
+
+```bash
+claude mcp add forma -- npx -y -p forma-3d forma-3d-mcp
+claude mcp list
+```
+
+برای حذف اتصال:
+
+```bash
+claude mcp remove forma
+```
+
+### نمونه پیکربندی برای Cursor
+
+در فایل MCP پروژه یا تنظیمات کاربر، ورودی JSON عمومی بالا را در بخش `mcpServers` قرار دهید. سپس MCP را از پنل ابزارها بررسی و در صورت نیاز Cursor را Reload کنید.
+
+### آزمون مستقیم MCP
+
+برای بررسی اینکه سرور به‌درستی اجرا می‌شود و ابزارها را معرفی می‌کند:
+
+```bash
+printf '%s\\n%s\\n' \\
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \\
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \\
+  | npx -y -p forma-3d forma-3d-mcp
+```
+
+پاسخ باید شامل اطلاعات سرور و فهرست چهار ابزار `eval`، `inspect`، `tx` و `export` باشد. پس از تغییر تنظیمات، ممکن است لازم باشد کلاینت MCP را Restart یا Reload کنید.
+
+### مثال عملی ۱ — ساخت محفظه الکترونیکی
+
+درخواست پیشنهادی به Agent:
+
+```text
+Create a small electronic enclosure in Forma.
+
+Requirements:
+- Dimensions: 80 x 50 x 25 mm
+- Wall thickness: 2 mm
+- Open top
+- Four mounting holes
+- Rounded vertical corners
+- Export the complete model as GLB
+- Generate a four-view PNG preview
+- Keep strict geometry validation enabled
+```
+
+Agent می‌تواند با ابزار `eval` کد مناسب را اجرا کند:
+
+```json
+{
+  "code": "units(\"mm\")\ncase = box(80, 50, 25, z0=0) | bevel(vertical, 2, segs=3) | shell(2, open_top=true)\ncase = case | cut(cyl(2, 35), at=[(-34,-19,12), (34,-19,12), (-34,19,12), (34,19,12)])",
+  "strict": true,
+  "out": ["enclosure.glb", "enclosure.png"],
+  "scene": true,
+  "size": 512,
+  "view": "quad"
+}
+```
+
+این نمونه الگوی فراخوانی ابزار است؛ هندسه نهایی، جهت سوراخ‌ها، ضخامت موضعی و فاصله از دیواره باید با خروجی واقعی بررسی شود.
+
+### مثال عملی ۲ — بررسی مدل و یافتن ایرادها
+
+فراخوانی ابزار `inspect`:
+
+```json
+{
+  "lint": true
+}
+```
+
+برای بررسی یک قطعه مشخص:
+
+```json
+{
+  "part": "case"
+}
+```
+
+Agent باید نتیجه را تفسیر کند و مواردی مانند `WT`، `NM`، حجم، ابعاد و هشدارهای هندسی را گزارش دهد. خروجی موفق یک مرحله به‌تنهایی تضمین‌کننده مناسب بودن قطعه برای ساخت واقعی نیست.
+
+### مثال عملی ۳ — checkpoint و بازگشت
+
+قبل از یک تغییر آزمایشی:
+
+```json
+{
+  "action": "checkpoint",
+  "tag": "before-mounting-changes"
+}
+```
+
+اگر نتیجه مطلوب نبود:
+
+```json
+{
+  "action": "rollback",
+  "tag": "before-mounting-changes"
+}
+```
+
+برای بازگرداندن آخرین ارزیابی:
+
+```json
+{
+  "action": "undo"
+}
+```
+
+### مثال عملی ۴ — خروجی گرفتن از اسمبلی
+
+پس از ساخت چند قطعه نام‌گذاری‌شده:
+
+```json
+{
+  "paths": ["assembly.glb", "assembly.png", "assembly.svg"],
+  "scene": true,
+  "size": 768,
+  "view": "quad"
+}
+```
+
+توجه: ابزار `export` از Session فعلی خروجی می‌گیرد؛ ابتدا باید مدل در همان نشست با `eval` ساخته شده باشد.
+
+### نکات امنیتی و عیب‌یابی MCP
+
+1. **STDIO یک اتصال محلی است:** برنامه MCP به‌عنوان یک Process فرزند کلاینت اجرا می‌شود. این تنظیم به‌خودی‌خود یک سرور شبکه‌ای ایجاد نمی‌کند.
+2. **مسیر اجرایی:** اگر سرور پیدا نشد، مسیر `npx` یا مسیر مطلق باینری Native را بررسی کنید.
+3. **نسخه Node.js:** برای روش npm، Node.js نسخه ۱۸ یا بالاتر لازم است.
+4. **Restart کلاینت:** پس از تغییر تنظیمات، کلاینت را Reload یا Restart کنید.
+5. **خروجی استاندارد:** در پیاده‌سازی STDIO، خروجی پروتکل روی stdout است؛ پیام‌های تشخیصی نباید جریان JSON-RPC را مخدوش کنند.
+6. **ثبت گزارش:** گزینه `--log` یا متغیر `FORMA_MCP_LOG` برای ثبت Journal نشست وجود دارد. فایل گزارش ممکن است کدها و آرگومان‌های ارسالی را در بر بگیرد؛ آن را در مخزن عمومی منتشر نکنید.
+7. **مجوز فایل‌ها:** مسیر ذخیره خروجی باید برای Process سرور قابل نوشتن باشد. از مسیرهای مطلق و پوشه‌ای که دسترسی آن را کنترل می‌کنید استفاده کنید.
+8. **ایمنی طراحی:** `strict=true` کنترل توپولوژی را انجام می‌دهد، نه تأییدیه مهندسی، تحلیل تنش، حرارت، EMC یا انطباق استاندارد.
+
+## ۵. نمونه‌های بیشتر Forma-Pipe
+
+### صفحه سوراخ‌دار
+
+```forma
+units("mm")
+plate = box(100, 60, 5)
+  | cut(cyl(4, 10), at=[(-35,-20,0), (35,-20,0), (-35,20,0), (35,20,0)])
+```
+
+### چرخ‌دنده ساده
+
+```forma
+units("mm")
+gear_a = gear(12, module=2, h=8, bore=3)
+gear_b = gear(24, module=2, h=8, bore=4)
+  | move(36, 0, 0)
+```
+
+فاصله مرکز دو چرخ‌دنده در این مثال ۳۶ میلی‌متر است. در طراحی نهایی باید لقی، پروفیل دندانه، جهت دوران و شرایط درگیری کنترل شوند.
+
+### پیچ رزوه‌دار
+
+```forma
+units("mm")
+shaft = thread(3.2, 4, 1.0, 8)
+```
+
+این مثال یک هندسه رزوه‌ای ایجاد می‌کند؛ برای ادعای انطباق با استاندارد رزوه، ابعاد و پروفیل باید جداگانه اندازه‌گیری و بررسی شوند.
+
+## ۶. واحدها و مدیریت اسمبلی
+
+واحد پیش‌فرض موتور متر است. برای قطعات مکانیکی و چاپ سه‌بعدی بهتر است واحد را در ابتدای اسکریپت مشخص کنید:
+
+```forma
+units("mm")
+```
+
+واحدهای قابل استفاده در CLI/API طبق مرجع پروژه شامل `m`، `cm`، `mm`، `um`، `in` و `ft` هستند.
+
+برای اسمبلی:
+- به هر قطعه نام مشخص اختصاص دهید.
+- قطعات موقت را با پیشوند `_` تعریف کنید تا وارد فهرست قطعات نهایی نشوند.
+- برای خروجی کامل از `scene=true` یا `--scene` استفاده کنید.
+- پیش از تحویل، مدل را با `strict` و ابزار `inspect` بررسی کنید.
+
+## ۷. ساختار مهم مخزن
+
+| مسیر | توضیح |
 |---|---|
-| مرکز مستندات | [docs/README.md](https://github.com/wrong-nebula/forma/blob/main/docs/README.md) |
-| راهنمای شروع و نصب برای Agentها | [agent-setup.md](https://github.com/wrong-nebula/forma/blob/main/docs/agent-setup.md) |
-| راهنمای اتصال AI Agentها | [connect-ai-agents.md](https://github.com/wrong-nebula/forma/blob/main/docs/how-to/connect-ai-agents.md) |
-| آموزش ساخت نخستین قطعه | [first-part.md](https://github.com/wrong-nebula/forma/blob/main/docs/tutorials/first-part.md) |
-| مرجع زبان و قالب‌ها | [language-and-formats.md](https://github.com/wrong-nebula/forma/blob/main/docs/reference/language-and-formats.md) |
-| مرجع CLI | [cli.md](https://github.com/wrong-nebula/forma/blob/main/docs/reference/cli.md) |
-| راهنمای مشارکت | [CONTRIBUTING.md](https://github.com/wrong-nebula/forma/blob/main/CONTRIBUTING.md) |
-| نقشه راه | [ROADMAP.md](https://github.com/wrong-nebula/forma/blob/main/ROADMAP.md) |
+| `crates/` | Crateهای Rust و هسته هندسی |
+| `bin/` | CLI و MCP Server مبتنی بر Node/WASM |
+| `lib/` | رابط‌های WASM و JavaScript |
+| `docs/` | آموزش‌ها، مرجع API و مستندات معماری |
+| `assets/` | تصاویر و مدل‌های نمونه |
+| `bench/` | آزمون‌ها، Benchmark و ابزارهای ارزیابی |
+| `contribute/` | طرح‌ها و یادداشت‌های توسعه |
+| `Images/` | دارایی‌های گرافیکی هویت بصری MES |
+| `SKILL.md` | راهنمای Agent برای کار با Forma |
+| `AGENTS.md` | دستورالعمل‌های عامل‌های کدنویس |
+| `ROADMAP.md` | نقشه راه توسعه |
 
-## تصاویر و دیاگرام‌های راهنما
+## ۸. آزمون و کنترل کیفیت
 
-<p align="center">
-  <img src="assets/readme_quad_views.png" alt="نمای چهارگانه مدل سه‌بعدی تولیدشده با Forma" width="100%" />
-</p>
+برای اجرای آزمون‌های بسته npm:
 
-<p align="center">
-  <img src="assets/readme_benchmarks.png" alt="نمودارهای مقایسه عملکرد Forma و Blender" width="100%" />
-</p>
+```bash
+npm test
+```
 
-## پروژه اصلی (Original Project)
+برای ساخت و بررسی نسخه Native:
 
-این مخزن از پروژه متن‌باز **Forma** منشعب شده است. توسعه و نگهداری نسخه اصلی بر عهده صاحب مخزن بالادستی و مشارکت‌کنندگان آن است.
+```bash
+cargo build --release
+cargo test --workspace
+```
 
-- **نام پروژه اصلی:** Forma
-- **مخزن اصلی:** [https://github.com/wrong-nebula/forma](https://github.com/wrong-nebula/forma)
-- **توسعه‌دهنده / صاحب مخزن اصلی:** [Nebula (@wrong-nebula)](https://github.com/wrong-nebula)
-- **زبان اصلی توسعه:** Rust
-- **مجوز پروژه:** GNU General Public License v3.0 or later
-- **مخزن Fork شده MES:** [MEMAR-ELECTRONIC-SANAT/MES-forma](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma)
+برای بررسی Benchmarkها، وابستگی‌های Python و روش اجرای هر اسکریپت را در [bench/README.md](bench/README.md) مطالعه کنید. اجرای کامل Benchmark ممکن است به Blender، بسته‌های Python یا کلید API سرویس‌های مدل زبانی نیاز داشته باشد.
 
-از توسعه‌دهنده اصلی، **Nebula**، و تمام مشارکت‌کنندگان پروژه Forma برای ایجاد و انتشار این نرم‌افزار قدردانی می‌شود. نام و پیوندهای پروژه اصلی برای حفظ انتساب و امکان پیگیری تغییرات بالادستی درج شده‌اند.
+## ۹. مستندات تکمیلی
 
-## وضعیت نسخه MES
+| موضوع | راهنما |
+|---|---|
+| فهرست مستندات | [docs/README.md](docs/README.md) |
+| راه‌اندازی توسط Agent | [docs/agent-setup.md](docs/agent-setup.md) |
+| اتصال AI Agent و MCP | [connect-ai-agents.md](docs/how-to/connect-ai-agents.md) |
+| مرجع MCP و API | [apis.md](docs/reference/apis.md) |
+| مرجع CLI | [cli.md](docs/reference/cli.md) |
+| آموزش ساخت قطعه | [first-part.md](docs/tutorials/first-part.md) |
+| واحدها و قالب‌ها | [language-and-formats.md](docs/reference/language-and-formats.md) |
+| استقرار HTTP و Docker | [deploy-http-server.md](docs/how-to/deploy-http-server.md) |
+| مشارکت در توسعه | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| نقشه راه | [ROADMAP.md](ROADMAP.md) |
 
-این مخزن، نسخه Fork شده پروژه اصلی است. تا زمانی که تغییرات اختصاصی در کد اعمال و مستند نشده‌اند، قابلیت‌های فنی معرفی‌شده در این README به پروژه بالادستی نسبت داده می‌شوند. تغییرات آینده MES باید همراه با شرح تغییر، تاریخ و نسخه مربوطه ثبت شوند.
+## ۱۰. شاخه‌های مخزن
 
-## مجوز استفاده
+- `main`: شاخه اصلی و مبنای مستندات عمومی.
+- `chore/w4-gemini4-defaults`: شاخه تغییرات مرتبط با تنظیمات پیش‌فرض W4/Gemini 4؛ وضعیت دقیق تغییرات را از تاریخچه Commit همان شاخه دنبال کنید.
+- `fix/audit-hardening`: شاخه اصلاحات و سخت‌سازی مرتبط با Audit؛ وضعیت دقیق تغییرات را از تاریخچه Commit همان شاخه دنبال کنید.
 
-پروژه اصلی تحت مجوز **GNU GPL v3.0 or later (GPL-3.0-or-later)** منتشر شده است. فایل [LICENSE](LICENSE) در این مخزن مرجع شرایط حقوقی استفاده، بازتوزیع و انتشار نسخه‌های تغییر‌یافته است.
+README هر شاخه باید همراه همان شاخه به‌روزرسانی شود؛ قابلیت‌هایی که فقط در یک شاخه وجود دارند نباید به‌عنوان قابلیت قطعی شاخه دیگر معرفی شوند.
 
-در صورت انتشار نسخه تغییر‌یافته یا توزیع باینری، الزامات GPL از جمله حفظ اعلان‌های حقوقی، اعلام تغییرات و فراهم‌کردن کد منبع متناظر باید رعایت شوند. مجوز و اعلان‌های مربوط به اجزای ثالث نیز باید مطابق شرایط خودشان حفظ شوند.
+## ۱۱. پروژه اصلی، انتساب و مجوز
 
-## تهیه و تدوین
+این مخزن از پروژه متن‌باز [Forma](https://github.com/wrong-nebula/forma) منشعب شده است.
 
-**معمار الکترونیک صنعت | MEMAR ELECTRONIC SANAT (MES)**
+- توسعه‌دهنده پروژه بالادستی: [Nebula / wrong-nebula](https://github.com/wrong-nebula)
+- بسته: `forma-3d`
+- نسخه بررسی‌شده در مستندات بالادستی: `0.4.5`
+- مجوز: **GNU GPL v3.0 or later**
+- فایل مجوز: [LICENSE](LICENSE)
 
+در بازنشر یا توزیع نسخه تغییر‌یافته، الزامات GPL، اعلان‌های حقوقی و کد منبع متناظر را رعایت کنید. تغییرات MES باید با شرح روشن، تاریخ و Commit مشخص شوند.
+
+## ۱۲. تهیه و تدوین
+
+**معمار الکترونیک صنعت | MEMAR ELECTRONIC SANAT (MES)**  
 همراه شما در مسیر طراحی و ساخت مدارهای مطمئن
 
 - GitHub: [MEMAR-ELECTRONIC-SANAT](https://github.com/MEMAR-ELECTRONIC-SANAT)
@@ -182,114 +580,230 @@ Forma می‌تواند به‌عنوان یک MCP Server در کلاینت‌ه
 
 </div>
 
+<p align="center">
+  <img src="Images/GitHub-Assets/MES_Animated_Logo_640x480.svg" width="150" alt="MES Animated Logo">
+</p>
+
 ---
 
-<div dir="ltr" align="left">
+<p align="center">
+  <img src="Images/GitHub-Assets/MES-Divider.svg" width="100%" alt="MES Divider">
+</p>
 
 # MES-forma
-### A Lightweight, Standalone 3D Modeling Engine for AI Agents
+### A Lightweight Rust-Based 3D Modeling Engine for AI Workflows
 
 **MEMAR ELECTRONIC SANAT (MES)**  
 *Your partner on the path to designing and building reliable circuits.*
 
-[ MES-forma Repository](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma) · [Original Forma Project](https://github.com/wrong-nebula/forma) · [Project Documentation](https://github.com/wrong-nebula/forma/tree/main/docs)
+[ MES-forma repository](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma) · [Upstream Forma](https://github.com/wrong-nebula/forma) · [Technical documentation](docs/README.md)
 
-</div>
+**Documented branch:** `main`
 
 <p align="center">
-  <img src="assets/readme_hero.png" alt="Forma — Pure-Rust 3D modeling engine for AI agents" width="100%" />
+  <img src="assets/readme_hero.png" width="100%" alt="Forma 3D modeling engine">
 </p>
 
-<div dir="ltr" align="left">
+## 1. Project Overview
 
-## Project Overview
+**Forma** is a pure-Rust 3D geometry and polyhedral mesh modeling engine designed for AI agents, automation, CI pipelines, cloud environments, and developer tooling. It creates, edits, inspects, validates, previews, and exports 3D models without requiring a desktop GUI or GPU.
 
-**Forma** is a three-dimensional geometric modeling engine written in **Rust** and designed for AI agents, automated workflows, and programmatic 3D content generation.
+Models are described using **Forma-Pipe**, a compact declarative language:
 
-It provides tools for creating and editing 3D meshes, performing geometric and Boolean operations, validating mesh topology, generating previews, and exporting models to common 3D and CAD-related formats—all without requiring a full desktop graphics application.
+```forma
+units("mm")
+plate = box(40, 25, 4)
+  | bevel(vertical, 1.0, segs=3)
+  | cut(cyl(3, 8), at=[(-12, 0, 0), (12, 0, 0)])
+```
 
-Forma aims to replace parts of the headless Blender workflow used by automated agents. Instead of relying on brittle `bpy` scripts, models can be described through **Forma-Pipe**, a compact declarative language that chains modeling operations.
+This example creates a 40 × 25 × 4 mm plate with beveled vertical edges and two cylindrical cuts. Use `forma spec` to retrieve the language reference shipped with the installed version.
 
-> This repository is a fork of the upstream Forma project. Original project attribution, license notices, and upstream references are retained. MES-specific changes will be identified and documented separately when introduced.
+> This repository is a fork of [wrong-nebula/forma](https://github.com/wrong-nebula/forma). Upstream attribution, license notices, and source references must be retained. MES-specific changes should be clearly separated and documented.
 
-## Key Features
+## 2. Features
 
-- **Declarative Forma-Pipe language:** Build models through operation chains such as `box | bevel | shell | cut`, using semantic edge and face selectors rather than fragile vertex indices.
-- **Pure-Rust geometry kernel:** Create and process polygonal meshes with Boolean operations and manifold validation.
-- **Modeling operations:** Primitives, cuts, bevels, shells, subdivision, lofts, sweeps, threads, and linear or radial patterns.
-- **Geometry inspection and validation:** Query clearances, cross-sections, geometric features, wall thickness, and potential modeling issues.
-- **Zero-GPU rendering:** Generate multi-view previews and vector SVG technical drawings without requiring a graphics card.
-- **Multiple import and export formats:** GLB, GLTF, OBJ, STL, 3MF, STEP, SVG, and PNG; BLEND export through an optional Blender bridge.
-- **Automation interfaces:** Command-line interface (CLI), WebAssembly, JavaScript/TypeScript package, and MCP server.
-- **Flexible deployment:** Run in browsers, edge environments, servers, cloud platforms, agent VMs, and selected offline environments.
+- Declarative Forma-Pipe modeling language.
+- Pure-Rust geometry and polygon mesh processing.
+- Boolean operations, bevel, shell, subdivision, loft, sweep, threads, and patterns.
+- Topology and geometry checks, including watertightness and non-manifold edges.
+- Zero-GPU PNG previews and SVG engineering drawings.
+- GLB, OBJ, STL, 3MF, STEP, SVG, and PNG export; BLEND through a local Blender bridge.
+- Native CLI, npm/WebAssembly, JavaScript APIs, and an MCP server.
+- Suitable for automation, agents, CI, edge, and selected offline workflows.
 
-## Architecture
+### CAD scope and limitations
 
-| Component | Purpose |
-|---|---|
-| Forma Core | Geometric computation and mesh processing |
-| Forma-Pipe | Declarative modeling language |
-| CLI | Model evaluation, inspection, and export |
-| WebAssembly (WASM) | Execution in compatible WASM runtimes |
-| forma-3d | npm package for JavaScript and TypeScript |
-| forma-mcp | MCP server for AI clients |
-| forma-server | Optional HTTP worker service |
+Forma is a mesh-oriented geometry engine, not a complete parametric CAD system based on analytic surfaces or NURBS. Its faceted STEP output must not be assumed to contain exact analytic cylinders or NURBS surfaces. Validate tolerances, threads, mating faces, sealing surfaces, and manufacturing requirements in the target CAD system.
 
-## Potential Applications
+## 3. Ways to Use Forma
 
-- Automated mechanical parts and electronic enclosures
-- Early-stage mechanical design for hardware projects
-- 3D-printable models and rapid prototyping
-- CAD and 3D visualization asset generation
-- AI-assisted modeling and geometry-processing pipelines
-- Technical previews and engineering documentation
+### A. npm and WebAssembly (quick start)
 
-**Scope note:** Forma is a geometry engine and model-generation tool, not a complete parametric CAD workstation. According to the upstream documentation, its STEP output represents faceted planar geometry and should not be assumed to provide analytic cylinders or NURBS surfaces.
-
-## Quick Start
-
-### Option 1: Run through npm and WebAssembly
-
-Node.js and npm are required:
+Requires Node.js 18 or later.
 
 ```bash
-npx -y forma-3d eval --strict --out part.glb --render part.png --draw part.svg <<'EOF'
-part = box(40, 25, 4)
-  | cut(cyl(5, 8))
+node --version
+npm --version
+npx -y forma-3d --version
+npx -y forma-3d spec
+```
+
+Generate a model and preview:
+
+```bash
+npx -y forma-3d eval --strict --unit mm \
+  --out bracket.glb --render bracket.png --draw bracket.svg <<'EOF'
+units("mm")
+bracket = box(40, 25, 4)
+  | bevel(vertical, 1, segs=3)
+  | cut(cyl(3, 8), at=[(-12, 0, 0), (12, 0, 0)])
 EOF
 ```
 
-This example creates a rectangular solid, cuts a cylindrical hole, and generates GLB, PNG, and SVG outputs. The default unit is meters; explicitly set millimeters for mechanical designs when appropriate.
+Optional global installation:
 
-### Option 2: Build the Native Rust Version
+```bash
+npm install -g forma-3d
+forma --version
+```
 
-Requirements:
-- Git
-- Rust and Cargo
-- Platform-specific build tools
+### B. Native Rust build
+
+Requires Git, Rust, and Cargo.
 
 ```bash
 git clone https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma.git
 cd MES-forma
 cargo build --release
+./target/release/forma --version
+./target/release/forma spec
 ```
 
-The executable is generated under `target/release/`. Check the upstream repository for the latest source changes and branch updates.
+On Windows, the executable normally has an `.exe` suffix.
 
-### CLI Examples
+### C. CLI and script files
+
+Save a model in `enclosure.forma`:
+
+```forma
+units("mm")
+body = box(60, 40, 20, z0=0)
+  | bevel(vertical, 2, segs=3)
+  | shell(2, open_top=true)
+```
+
+Common commands:
 
 ```bash
-forma spec
-forma eval --strict --out part.glb script.forma
-forma render --out preview.png script.forma
-forma draw --out blueprint.svg script.forma
-forma inspect part.stl
-forma lint --json script.forma
+forma eval --strict enclosure.forma
+forma eval --strict --out enclosure.glb enclosure.forma
+forma render --out preview.png enclosure.forma
+forma draw --out blueprint.svg enclosure.forma
+forma lint --json enclosure.forma
+forma spec --topic curves
+forma spec --gbnf
+forma inspect enclosure.glb
 ```
 
-## Connect AI Tools through MCP
+For assemblies with multiple named parts, use `--scene` to export or render all parts. Without it, the default may export only the last-modified part.
 
-Forma can be configured as an MCP server in compatible clients. Example configuration:
+```bash
+forma eval --strict --scene --out assembly.glb \
+  --render assembly.png --draw assembly.svg assembly.forma
+```
+
+### D. JavaScript and TypeScript
+
+Install the package:
+
+```bash
+npm install forma-3d
+```
+
+Minimal Node.js example:
+
+```javascript
+import { evalPipe, exportMesh, renderPng } from "forma-3d";
+import { writeFile } from "node:fs/promises";
+
+const code = `
+  units("mm")
+  part = box(30, 20, 4) | cut(cyl(3, 8))
+`;
+
+const observation = await evalPipe(code, { strict: true });
+console.log(observation.text);
+
+const glb = await exportMesh(code, "glb");
+await writeFile("part.glb", glb);
+
+const png = await renderPng(code, 512);
+await writeFile("part.png", png);
+```
+
+See the [API reference](docs/reference/apis.md) for exact signatures and options. Browser and Edge applications should use the compatible Web entry point rather than assuming Node.js filesystem APIs are available.
+
+### E. Docker and HTTP service
+
+The repository includes an optional HTTP server build path and a Dockerfile. This deployment mode is distinct from MCP.
+
+```bash
+docker build -t mes-forma .
+docker run --rm -p 8080:8080 mes-forma
+curl http://127.0.0.1:8080/health
+```
+
+Consult [deployment documentation](docs/how-to/deploy-http-server.md) and the [API reference](docs/reference/apis.md) for the actual routes and configuration. Verify the selected branch's Dockerfile before relying on these commands.
+
+## 4. Connecting AI Tools Through MCP
+
+### What is MCP?
+
+The **Model Context Protocol (MCP)** is a standard way for AI applications to discover and invoke external tools. An MCP client connects to an MCP server, discovers its available tools, and calls them with structured arguments.
+
+Forma provides a local MCP server using **STDIO** transport and **JSON-RPC 2.0**. This implementation should not be described as a remote HTTP MCP endpoint.
+
+### Architecture
+
+```text
+AI Client / Agent
+       |
+       | MCP over STDIO
+       | JSON-RPC 2.0
+       v
+Forma MCP Server
+(forma-3d-mcp / forma-mcp)
+       |
+       v
+Forma Engine (Rust / WASM)
+       |
+       +---- Forma-Pipe evaluation
+       +---- Geometry inspection
+       +---- Transaction control
+       +---- Export / Preview
+```
+
+### The four MCP tools
+
+| Tool | Purpose | Important arguments |
+|---|---|---|
+| `eval` | Run Forma-Pipe and create or modify models | `code`, `strict`, `out`, `scene` |
+| `inspect` | Inspect scene, a part, or lint results | `part`, `lint`, `topic` |
+| `tx` | Checkpoint, rollback, undo, or reset | `action`, `tag` |
+| `export` | Export files and previews from the current session | `path` or `paths`, `scene`, `view` |
+
+- `eval` defaults to `strict=true` and rolls back invalid strict evaluations.
+- `inspect` without arguments reads the current scene; `part` selects one part and `lint=true` requests quality diagnostics.
+- `tx` supports `checkpoint`, `rollback`, `undo`, and `reset`.
+- `export` supports GLB, STEP, 3MF, STL, OBJ, SVG, PNG, and BLEND (with a local Blender bridge).
+- Set `scene=true` for multi-part scene exports.
+
+### Option 1: npm / npx server
+
+Requires Node.js and npm access to resolve the package. No global Forma installation is required.
+
+Generic MCP client configuration:
 
 ```json
 {
@@ -302,58 +816,303 @@ Forma can be configured as an MCP server in compatible clients. Example configur
 }
 ```
 
-Once configured, MCP clients can use Forma tools to evaluate modeling scripts, inspect geometry, manage transactions, and export model data. Refer to the upstream documentation for client-specific setup instructions.
+Add this entry to the MCP configuration file used by your client. The exact file location depends on the client and operating system.
 
-## Documentation and Resources
+### Option 2: Native Rust MCP binary
 
-| Topic | Resource |
+Build the workspace:
+
+```bash
+cargo build --release
+```
+
+Configure the absolute path to the `forma-mcp` executable:
+
+```json
+{
+  "mcpServers": {
+    "forma": {
+      "command": "/absolute/path/to/MES-forma/target/release/forma-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+On Windows, replace the path with the actual `forma-mcp.exe` path. Absolute paths reduce working-directory issues.
+
+### Codex configuration
+
+Add this to the Codex MCP TOML configuration:
+
+```toml
+[mcp_servers.forma]
+command = "npx"
+args = ["-y", "-p", "forma-3d", "forma-3d-mcp"]
+```
+
+For a native build:
+
+```toml
+[mcp_servers.forma]
+command = "/absolute/path/to/target/release/forma-mcp"
+args = []
+```
+
+### Claude Code configuration
+
+Use the CLI:
+
+```bash
+claude mcp add forma -- npx -y -p forma-3d forma-3d-mcp
+claude mcp list
+```
+
+Remove the server with:
+
+```bash
+claude mcp remove forma
+```
+
+### Cursor configuration
+
+Add the generic JSON entry under `mcpServers` in the project or user MCP configuration. Then inspect the MCP tools panel and reload Cursor if needed.
+
+### Test the MCP server
+
+```bash
+printf '%s\\n%s\\n' \\
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \\
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \\
+  | npx -y -p forma-3d forma-3d-mcp
+```
+
+The responses should include server information and the four tools: `eval`, `inspect`, `tx`, and `export`. Restart or reload the MCP client after changing its configuration.
+
+### Practical example 1 — Electronic enclosure
+
+Ask the agent:
+
+```text
+Create a small electronic enclosure in Forma.
+
+Requirements:
+- Dimensions: 80 x 50 x 25 mm
+- Wall thickness: 2 mm
+- Open top
+- Four mounting holes
+- Rounded vertical corners
+- Export the complete model as GLB
+- Generate a four-view PNG preview
+- Keep strict geometry validation enabled
+```
+
+Example `eval` tool arguments:
+
+```json
+{
+  "code": "units(\"mm\")\ncase = box(80, 50, 25, z0=0) | bevel(vertical, 2, segs=3) | shell(2, open_top=true)\ncase = case | cut(cyl(2, 35), at=[(-34,-19,12), (34,-19,12), (-34,19,12), (34,19,12)])",
+  "strict": true,
+  "out": ["enclosure.glb", "enclosure.png"],
+  "scene": true,
+  "size": 512,
+  "view": "quad"
+}
+```
+
+This demonstrates the call shape. The actual hole orientation, wall clearances, and final geometry must be verified from the generated model.
+
+### Practical example 2 — Inspect a model
+
+Run lint:
+
+```json
+{
+  "lint": true
+}
+```
+
+Inspect a named part:
+
+```json
+{
+  "part": "case"
+}
+```
+
+The agent should report values such as `WT`, `NM`, volume, dimensions, and warnings. Passing mesh checks alone does not certify a design for manufacturing.
+
+### Practical example 3 — Checkpoint and rollback
+
+Create a checkpoint:
+
+```json
+{
+  "action": "checkpoint",
+  "tag": "before-mounting-changes"
+}
+```
+
+Rollback:
+
+```json
+{
+  "action": "rollback",
+  "tag": "before-mounting-changes"
+}
+```
+
+Undo the last evaluation:
+
+```json
+{
+  "action": "undo"
+}
+```
+
+### Practical example 4 — Export an assembly
+
+After creating multiple named parts in the current session:
+
+```json
+{
+  "paths": ["assembly.glb", "assembly.png", "assembly.svg"],
+  "scene": true,
+  "size": 768,
+  "view": "quad"
+}
+```
+
+The `export` tool exports the current session. Create the model in that session first using `eval`.
+
+### MCP security and troubleshooting
+
+1. **Local STDIO:** The client starts the MCP server as a child process. This does not automatically expose a network service.
+2. **Executable path:** If the process cannot start, check the `npx` path or use an absolute native binary path.
+3. **Node version:** The npm route requires Node.js 18 or later.
+4. **Client reload:** Reload or restart the MCP client after editing its configuration.
+5. **Standard output:** STDIO protocol messages use stdout; diagnostic output must not corrupt JSON-RPC responses.
+6. **Logging:** `--log` and `FORMA_MCP_LOG` can write a session journal. Logs may contain code and arguments; do not publish them if they contain sensitive information.
+7. **File permissions:** Ensure the server process can write to the requested output directory.
+8. **Engineering safety:** `strict=true` validates mesh invariants. It does not replace stress, thermal, EMC, tolerance, or standards-compliance analysis.
+
+## 5. More Forma-Pipe Examples
+
+### Hole pattern plate
+
+```forma
+units("mm")
+plate = box(100, 60, 5)
+  | cut(cyl(4, 10), at=[(-35,-20,0), (35,-20,0), (-35,20,0), (35,20,0)])
+```
+
+### Spur gears
+
+```forma
+units("mm")
+gear_a = gear(12, module=2, h=8, bore=3)
+gear_b = gear(24, module=2, h=8, bore=4)
+  | move(36, 0, 0)
+```
+
+The center distance is 36 mm. Verify backlash, tooth profile, rotation direction, and meshing conditions for a production design.
+
+### Threaded geometry
+
+```forma
+units("mm")
+shaft = thread(3.2, 4, 1.0, 8)
+```
+
+This creates threaded geometry; do not claim standards compliance without independently checking the thread profile and dimensions.
+
+## 6. Units and Assemblies
+
+The engine's default unit is meters. For mechanical parts and 3D printing, explicitly set the unit:
+
+```forma
+units("mm")
+```
+
+Supported units include `m`, `cm`, `mm`, `um`, `in`, and `ft`.
+
+For assemblies:
+- Give each final part a meaningful name.
+- Prefix temporary mesh helpers with `_` to keep them out of the final parts list.
+- Use `scene=true` or `--scene` for complete scene exports.
+- Validate with strict evaluation and `inspect` before delivery.
+
+## 7. Repository Structure
+
+| Path | Purpose |
 |---|---|
-| Documentation hub | [docs/README.md](https://github.com/wrong-nebula/forma/blob/main/docs/README.md) |
-| Agent setup | [agent-setup.md](https://github.com/wrong-nebula/forma/blob/main/docs/agent-setup.md) |
-| AI agent integration | [connect-ai-agents.md](https://github.com/wrong-nebula/forma/blob/main/docs/how-to/connect-ai-agents.md) |
-| First modeling tutorial | [first-part.md](https://github.com/wrong-nebula/forma/blob/main/docs/tutorials/first-part.md) |
-| Language and formats | [language-and-formats.md](https://github.com/wrong-nebula/forma/blob/main/docs/reference/language-and-formats.md) |
-| CLI reference | [cli.md](https://github.com/wrong-nebula/forma/blob/main/docs/reference/cli.md) |
-| Contribution guide | [CONTRIBUTING.md](https://github.com/wrong-nebula/forma/blob/main/CONTRIBUTING.md) |
-| Roadmap | [ROADMAP.md](https://github.com/wrong-nebula/forma/blob/main/ROADMAP.md) |
+| `crates/` | Rust crates and geometry kernel |
+| `bin/` | CLI and Node/WASM MCP server |
+| `lib/` | WASM and JavaScript interfaces |
+| `docs/` | Tutorials, API references, and architecture docs |
+| `assets/` | Images and sample models |
+| `bench/` | Tests, benchmarks, and evaluation tools |
+| `contribute/` | Development proposals and notes |
+| `Images/` | MES visual identity assets |
+| `SKILL.md` | Agent skill for Forma |
+| `AGENTS.md` | Coding-agent instructions |
+| `ROADMAP.md` | Project roadmap |
 
-## Reference Images and Diagrams
+## 8. Testing and Quality Checks
 
-<p align="center">
-  <img src="assets/readme_quad_views.png" alt="Four-view 3D model preview generated by Forma" width="100%" />
-</p>
+Run npm package tests:
 
-<p align="center">
-  <img src="assets/readme_benchmarks.png" alt="Forma and Blender benchmark comparison charts" width="100%" />
-</p>
+```bash
+npm test
+```
 
-## Original Project
+Build and test the native workspace:
 
-This repository is forked from the original open-source **Forma** project. Development and maintenance of the upstream codebase remain attributed to its original owner and contributors.
+```bash
+cargo build --release
+cargo test --workspace
+```
 
-- **Original project:** Forma
-- **Original repository:** [https://github.com/wrong-nebula/forma](https://github.com/wrong-nebula/forma)
-- **Original developer / repository owner:** [Nebula (@wrong-nebula)](https://github.com/wrong-nebula)
-- **Primary language:** Rust
-- **Project license:** GNU General Public License v3.0 or later
-- **MES fork:** [MEMAR-ELECTRONIC-SANAT/MES-forma](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma)
+For benchmark dependencies and individual scripts, read [bench/README.md](bench/README.md). Full benchmark runs may require Python packages, Blender, or API credentials for LLM evaluation services.
 
-We acknowledge and appreciate **Nebula** and all Forma contributors for creating and publishing the original project. These references are provided to preserve attribution and make upstream development traceable.
+## 9. Further Documentation
 
-## MES Fork Status
+| Topic | Guide |
+|---|---|
+| Documentation index | [docs/README.md](docs/README.md) |
+| Agent setup | [docs/agent-setup.md](docs/agent-setup.md) |
+| AI agent and MCP connection | [connect-ai-agents.md](docs/how-to/connect-ai-agents.md) |
+| MCP and API reference | [apis.md](docs/reference/apis.md) |
+| CLI reference | [cli.md](docs/reference/cli.md) |
+| First-part tutorial | [first-part.md](docs/tutorials/first-part.md) |
+| Units and formats | [language-and-formats.md](docs/reference/language-and-formats.md) |
+| HTTP and Docker deployment | [deploy-http-server.md](docs/how-to/deploy-http-server.md) |
+| Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Roadmap | [ROADMAP.md](ROADMAP.md) |
 
-This repository is a fork of the upstream project. Unless a change is explicitly implemented and documented in this fork, the technical capabilities described above should be attributed to the upstream Forma project. Future MES-specific modifications should include a description, date, and relevant version.
+## 10. Repository Branches
 
-## License
+- `main`: Main branch and public documentation baseline.
+- `chore/w4-gemini4-defaults`: Work related to W4/Gemini 4 defaults; consult that branch's commit history for exact changes.
+- `fix/audit-hardening`: Audit-related fixes and hardening; consult that branch's commit history for exact changes.
 
-The upstream project is distributed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**. The [LICENSE](LICENSE) file in this repository is the authoritative reference for the terms governing use, redistribution, and modified versions.
+Keep each branch's README synchronized with its own code. Features available only in one branch must not be presented as confirmed features of another branch.
 
-When redistributing modified source or binaries, comply with the GPL requirements, including preserving legal notices, identifying modifications, and providing the corresponding source code. Third-party components may be subject to their own license terms.
+## 11. Upstream Attribution and License
 
-## Created and Maintained by
+This repository is forked from [Forma](https://github.com/wrong-nebula/forma).
 
-**MEMAR ELECTRONIC SANAT (MES)**
+- Upstream developer: [Nebula / wrong-nebula](https://github.com/wrong-nebula)
+- Package: `forma-3d`
+- Upstream version reviewed for this documentation: `0.4.5`
+- License: **GNU GPL v3.0 or later**
+- License file: [LICENSE](LICENSE)
 
+When redistributing modified versions, comply with GPL requirements, preserve legal notices, and provide the corresponding source code. MES-specific changes should be identified with clear descriptions, dates, and commits.
+
+## 12. Prepared and Maintained By
+
+**Memar Electronic Sanat (MES)**  
 *Your partner on the path to designing and building reliable circuits.*
 
 - GitHub: [MEMAR-ELECTRONIC-SANAT](https://github.com/MEMAR-ELECTRONIC-SANAT)
@@ -361,8 +1120,6 @@ When redistributing modified source or binaries, comply with the GPL requirement
 - Instagram: [Memar.Electronic](https://www.instagram.com/Memar.Electronic)
 - Email: [Memari.h@gmail.com](mailto:Memari.h@gmail.com)
 
-</div>
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MEMAR-ELECTRONIC-SANAT/Altium-Library/main/Images/GitHub-Assets/MES_Animated_Logo_640x480.svg" alt="MEMAR ELECTRONIC SANAT — MES" width="240" />
+  <img src="Images/GitHub-Assets/MES_Animated_Logo_640x480.svg" width="150" alt="MES Animated Logo">
 </p>
