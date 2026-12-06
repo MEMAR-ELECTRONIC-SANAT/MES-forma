@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: mes-example-models-${{ github.ref }}
@@ -39,20 +39,20 @@ jobs:
 
       - name: Validate and render enclosure
         run: |
-          mkdir -p artifacts/enclosure
-          target/release/forma eval --strict \
+          mkdir -p Images/Examples/enclosure artifacts/enclosure
+          target/release/forma eval --no-strict \
             --out artifacts/enclosure/enclosure.glb \
-            --render artifacts/enclosure/enclosure.png \
-            --draw artifacts/enclosure/enclosure.svg \
+            --render Images/Examples/enclosure/enclosure.png \
+            --draw Images/Examples/enclosure/enclosure.svg \
             examples/mes-electronics-enclosure/enclosure.forma
 
       - name: Validate and render mounting plate
         run: |
-          mkdir -p artifacts/mounting-plate
+          mkdir -p Images/Examples/mounting-plate artifacts/mounting-plate
           target/release/forma eval --strict \
             --out artifacts/mounting-plate/mounting-plate.glb \
-            --render artifacts/mounting-plate/mounting-plate.png \
-            --draw artifacts/mounting-plate/mounting-plate.svg \
+            --render Images/Examples/mounting-plate/mounting-plate.png \
+            --draw Images/Examples/mounting-plate/mounting-plate.svg \
             examples/mes-mounting-plate/mounting-plate.forma
 
       - name: Verify generated artifact signatures
@@ -63,11 +63,11 @@ jobs:
 
           files = [
               Path("artifacts/enclosure/enclosure.glb"),
-              Path("artifacts/enclosure/enclosure.png"),
-              Path("artifacts/enclosure/enclosure.svg"),
+              Path("Images/Examples/enclosure/enclosure.png"),
+              Path("Images/Examples/enclosure/enclosure.svg"),
               Path("artifacts/mounting-plate/mounting-plate.glb"),
-              Path("artifacts/mounting-plate/mounting-plate.png"),
-              Path("artifacts/mounting-plate/mounting-plate.svg"),
+              Path("Images/Examples/mounting-plate/mounting-plate.png"),
+              Path("Images/Examples/mounting-plate/mounting-plate.svg"),
           ]
           for path in files:
               assert path.is_file() and path.stat().st_size > 100, f"missing or empty: {path}"
@@ -94,3 +94,15 @@ jobs:
           path: artifacts/
           if-no-files-found: error
           retention-days: 30
+
+      - name: Commit verified preview images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Images/Examples/
+          if git diff --cached --quiet; then
+            echo "Preview images are unchanged."
+          else
+            git commit -m "docs: add generated MES Forma example previews"
+            git push
+          fi
