@@ -1,0 +1,17 @@
+# Lychee configuration for Markdown/HTML documentation.
+# Local relative links and image paths are checked against the checked-out tree.
+# Remote links are checked with retries to reduce transient network failures.
+
+verbose = "info"
+no_progress = true
+max_retries = 2
+timeout = 20
+max_concurrency = 8
+accept = ["200", "206", "429"]
+include_fragments = true
+exclude_path = ["target", "node_modules", ".git"]
+exclude = [
+  "^mailto:",
+  "^https://t\.me/",
+  "^https://www\.instagram\.com/",
+]
