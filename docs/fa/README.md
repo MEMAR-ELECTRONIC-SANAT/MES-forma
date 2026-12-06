@@ -11,6 +11,9 @@
 | هدف | راهنما |
 |---|---|
 | شناخت ساختار مستندات و معماری اجرا | همین صفحه |
+| راه‌اندازی مرحله‌ای توسط Agent | [راهنمای راه‌اندازی](agent-setup.md) |
+| فرمان‌ها و گزینه‌های ترمینال | [مرجع CLI](reference/cli.md) |
+| استقرار سرویس HTTP و Docker | [راهنمای استقرار](how-to/deploy-http-server.md) |
 | اتصال Claude Code، Cursor، Codex و کلاینت‌های MCP | [اتصال عامل‌های هوش مصنوعی](how-to/connect-ai-agents.md) |
 | شناخت ابزارهای MCP، API جاوااسکریپت و سرویس HTTP | [مرجع API](reference/apis.md) |
 | ساخت نخستین قطعه مکانیکی و خروجی گرفتن | [آموزش ساخت نخستین قطعه](tutorials/first-part.md) |
