@@ -1,5 +1,8 @@
 # Goal planner
 
+> **فارسی:** [مشاهده راهنمای فارسی برنامه‌ریز هدف](README.fa.md)
+
+
 Use one stdio MCP tool, `achieve`, to plan work across Forma, Hullyeah, BoneDry and Jolteon. Ask for the outputs you need and supply the native operations that can produce them. The planner works backward from those goals, finds a viable dependency order, runs each shared prerequisite once and skips unrelated work. A goal can produce a file, several named files or a native text result such as an inspection.
 
 ## Start the gateway
