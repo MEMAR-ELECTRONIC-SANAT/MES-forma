@@ -1,151 +1,367 @@
-# Forma-Print Research Knowledge Base & RAG Index
+<p align="center"><img src="../Images/GitHub-Assets/MES-Divider.svg" width="100%" alt="MES Divider"></p>
 
-Pure-text structured research corpus, deterministic stdlib-only SQLite FTS5 + TF-IDF hybrid RAG index, and automated validation suite supporting `crates/forma-print` (Milestone M1–M3).
+# Forma Research Knowledge Base & RAG
+<p align="center"><img src="../Images/GitHub-Assets/MES-Hero-Banner.svg" width="100%" alt="MES research knowledge base"></p>
 
----
+**MES Research workspace** — structured evidence for 3D printing, mesh processing, printer ecosystems, agentic CAD, and the optional `forma-print` direction.
 
-## 1. Zero-Bloat & Workspace Isolation Architecture
+[Repository](../) · [Documentation](../docs/README.md) · [Benchmark suite](../bench/README.md) · [Contribution blueprints](../contribute/README.md)
 
-- **Zero Core Binary / WASM / npm Footprint:** `research/` is completely outside `Cargo.toml` (`workspace.members` and `default-members`) and `package.json` (`files`). It adds **0 bytes** to `forma`, `forma-mcp`, `wasm/forma.wasm`, and npm tarballs, and **0 tokens** to core `forma-mcp`.
-- **Controlled Storage (`< 2 MB` Index):** Instead of committing multi-megabyte binary PDFs, scraped HTML dumps, or external vector-DB weights, all primary research is distilled into normalized UTF-8 JSONL records (`~283.5 KB` raw across corpora + `nurb_inspection.md`) and indexed into a single deterministic, `VACUUM`-compacted SQLite database (`research/rag/forma_print_kb.sqlite`, `~1.72 MiB`, strictly `< 2 MiB`).
-- **Zero External Runtime Dependencies:** Both `build_rag.py` and `query_rag.py` use **Python 3 stdlib only** (`sqlite3` with FTS5 `porter unicode61`, `json`, `re`, `hashlib`, `math`, `pathlib`). `validate_kb.py` uses `jsonschema` when installed and ships a strict pure-stdlib Draft 2020-12 fallback (`--stdlib-only`).
+<div dir="rtl" align="right">
 
----
+# پایگاه دانش پژوهشی و سامانه RAG پروژه Forma
 
-## 2. Directory Layout
+این پوشه یک فضای پژوهشی مستقل برای گردآوری، ساختاردهی، اعتبارسنجی و بازیابی اطلاعات فنی مرتبط با پردازش مش‌های سه‌بعدی، چاپ سه‌بعدی، سازندگان چاپگرها، ابزارهای CAD مبتنی بر هوش مصنوعی و مسیر توسعه افزونه اختیاری `forma-print` است.
+
+هدف این بخش، تبدیل منابع پراکنده به داده‌های قابل جست‌وجو و قابل ارزیابی است؛ نه افزودن وابستگی یا بار اضافی به هسته اصلی Forma.
+
+## ۱. معماری و مرزبندی
+
+- **جداسازی از هسته:** پوشه `research/` خارج از اعضای Workspace اصلی Cargo و فهرست فایل‌های بسته npm نگه داشته می‌شود. در نتیجه ابزارهای پژوهشی و پایگاه داده RAG بخشی از باینری اصلی یا بسته انتشار نیستند.
+- **اجرای محلی و آفلاین:** اسکریپت‌های ساخت و جست‌وجوی RAG از کتابخانه استاندارد Python استفاده می‌کنند و برای بازیابی محلی به API یا کلید سرویس خارجی نیاز ندارند.
+- **داده متنی ساخت‌یافته:** منابع در قالب JSONL و گزارش‌های Markdown نگهداری می‌شوند؛ فایل SQLite خروجیِ قابل بازسازی است.
+- **اعتبارسنجی:** Schemaها، شناسه‌ها، ارجاعات، یکپارچگی پایگاه داده، محتوای رکوردها و جداسازی از بسته اصلی بررسی می‌شوند.
+
+## ۲. ساختار پوشه‌ها
+
+| مسیر | کاربرد |
+|---|---|
+| `corpus/` | مجموعه رکوردهای نرم‌افزارها، سازندگان و مقالات |
+| `schemas/` | قراردادهای JSON Schema برای رکوردها و قطعه‌های RAG |
+| `reports/` | گزارش‌های بررسی معماری و منابع اولیه |
+| `analysis/` | تحلیل توجیه فنی و کارایی |
+| `rag/` | سازنده پایگاه SQLite و موتور بازیابی |
+| `scripts/` | اعتبارسنجی پایگاه دانش و بنچمارک کارایی |
 
 ```text
 research/
-├── README.md                              # This document
-├── schemas/
-│   ├── software.schema.json               # Draft 2020-12 schema for R1 software records
-│   ├── manufacturers.schema.json          # Draft 2020-12 schema for R2 manufacturer records
-│   ├── papers.schema.json                 # Draft 2020-12 schema for R3 academic papers
-│   └── rag_chunks.schema.json             # Draft 2020-12 schema for normalized RAG chunks
+├── analysis/
+│   └── efficiency_justification.md
 ├── corpus/
-│   ├── software.jsonl                     # 59 open-source 3D printing & agentic CAD tools
-│   ├── manufacturers.jsonl                # 22 3D printer manufacturers / hardware ecosystems
-│   └── papers.jsonl                       # 49 mesh-optimization & 3D-printing academic papers
-├── reports/
-│   └── nurb_inspection.md                 # Primary-source architectural inspection of Shpigford/nurb
+│   ├── software.jsonl
+│   ├── manufacturers.jsonl
+│   └── papers.jsonl
 ├── rag/
-│   ├── build_rag.py                       # Deterministic bit-identical SQLite FTS5 + TF-IDF builder
-│   ├── query_rag.py                       # Hybrid BM25 + TF-IDF cosine CLI & Python API
-│   └── forma_print_kb.sqlite              # Prebuilt compact RAG index (< 2 MiB, 448 chunks)
-├── scripts/
-│   ├── validate_kb.py                     # 5-stage offline KB, RAG & isolation validation suite
-│   └── bench_efficiency.py                # Reproducible CLI/MCP/RAG efficiency & token benchmark
-└── analysis/
-    └── efficiency_justification.md        # 4-axis R5 efficiency & non-replacement justification report
+│   ├── build_rag.py
+│   ├── query_rag.py
+│   └── forma_print_kb.sqlite
+├── reports/
+│   └── nurb_inspection.md
+├── schemas/
+│   ├── software.schema.json
+│   ├── manufacturers.schema.json
+│   ├── papers.schema.json
+│   └── rag_chunks.schema.json
+└── scripts/
+    ├── validate_kb.py
+    └── bench_efficiency.py
 ```
 
----
+## ۳. جریان داده و بازیابی
 
-## 3. Corpus & Schema Summary
+```mermaid
+flowchart TD
+  A[منابع و ارجاعات فنی] --> B[رکوردهای JSONL]
+  B --> C[اعتبارسنجی Schema و داده]
+  C --> D[قطعه‌بندی و نرمال‌سازی]
+  D --> E[SQLite FTS5 + TF-IDF]
+  E --> F[جست‌وجوی CLI یا Python API]
+  F --> G[نتایج همراه شناسه و منبع]
+  C --> H[گزارش اعتبارسنجی]
+```
 
-| Source | Records | Chunks | Primary Focus & Policy |
-|---|---:|---:|---|
-| `corpus/software.jsonl` | 59 | 177 | Slicers, mesh repair/analysis, host/fleet/spool tools, firmware, programmatic CAD/CLI, modern agentic CAD (`nurb`, `nurb_benchmarks`). |
-| `corpus/manufacturers.jsonl` | 22 | 160 | Direct local/cloud protocols, auth/LAN modes, monitoring/sensors, and troubleshooting/fault codes (chunked by aspect + 72 per-fault chunks). Undocumented interfaces are explicitly marked `not_publicly_documented` or `unavailable`. |
-| `corpus/papers.jsonl` | 49 | 98 | Balanced across 7 mesh-optimization & printability categories with verified DOIs/arXiv IDs (`10.*` / `arXiv:*`) and algorithmic mappings to `forma-print`. |
-| `reports/nurb_inspection.md` | 1 (13 subsections) | 13 | Deep architectural analysis of `Shpigford/nurb` (`v1.6.0`/`v1.17.0`) and `Shpigford/nurb-benchmarks`. |
-| **Total** | **130 + 1 report** | **448** | **Bit-identical deterministic SQLite index (`forma_print_kb.sqlite`)** |
+## ۴. محتوای مجموعه داده
 
----
+بر اساس مستندات فعلی مخزن، مجموعه شامل سه دسته اصلی است:
 
-## 4. Building & Querying the RAG Database
+| فایل | رکورد | حوزه |
+|---|---:|---|
+| `software.jsonl` | 59 | ابزارهای چاپ سه‌بعدی، تعمیر مش، مدیریت چاپگر، CAD برنامه‌پذیر و ابزارهای Agent |
+| `manufacturers.jsonl` | 22 | سازندگان چاپگر، پروتکل‌ها، حالت‌های اتصال، پایش و کدهای خطا |
+| `papers.jsonl` | 49 | پژوهش‌های دانشگاهی درباره بهینه‌سازی مش و قابلیت چاپ |
 
-### Build / Rebuild (`build_rag.py`)
+گزارش `nurb_inspection.md` نیز یک بررسی معماری تکمیلی است. تعداد رکوردها و حجم پایگاه داده ممکن است با به‌روزرسانی Corpus تغییر کند؛ بنابراین برای اعداد قطعی هر نسخه، خروجی ابزار اعتبارسنجی و Manifest پایگاه داده را ملاک قرار دهید.
+
+## ۵. پیش‌نیازها
+
+- Python 3
+- برای اجرای عادی ابزارهای RAG، وابستگی خارجی Python لازم نیست.
+- برای اعتبارسنجی کامل، در صورت نصب نبودن `jsonschema` از مسیر جایگزین استاندارد کتابخانه استفاده کنید.
+- برای بنچمارک، فقط در صورت نیاز ابزارهای اضافی ذکرشده در اسکریپت را نصب کنید.
+
+## ۶. بازسازی پایگاه RAG
+
+از ریشه مخزن اجرا کنید:
 
 ```bash
 python3 research/rag/build_rag.py
 ```
 
-Key options:
-- `--db <path>`: Override output SQLite path (default: `research/rag/forma_print_kb.sqlite`).
-- `--emit-chunks-jsonl`: Opt-in flag to also dump `research/rag/chunks.jsonl` (omitted by default to prevent repo bloat).
-- `--chunks-jsonl <path>`: Override output path when `--emit-chunks-jsonl` is enabled (default: `research/rag/chunks.jsonl`).
-- `--check-size-mb <float>`: Fail if the built SQLite file exceeds `<float>` MiB (default: `2.0`).
-- `--quiet`: Suppress JSON build summary.
+گزینه‌های اصلی:
 
-Builds execute atomically (`<db>.tmp` -> `VACUUM;` -> `PRAGMA integrity_check;` -> size gate -> `os.replace`) with zero volatile timestamps in `kb_manifest`, guaranteeing **bit-identical SHA-256** across repeated builds.
+- `--db <path>` — تعیین مسیر پایگاه داده خروجی.
+- `--emit-chunks-jsonl` — تولید فایل JSONL قطعه‌ها به‌صورت اختیاری.
+- `--chunks-jsonl <path>` — تعیین مسیر خروجی قطعه‌ها.
+- `--check-size-mb <float>` — تعیین سقف اندازه پایگاه داده.
+- `--quiet` — کاهش خروجی متنی.
 
-### CLI Retrieval (`query_rag.py`)
+ساخت پایگاه باید به‌صورت اتمیک انجام شود؛ فایل موقت پس از ساخت، بررسی یکپارچگی و کنترل اندازه جایگزین فایل مقصد می‌شود. برای اطمینان از تکرارپذیری، خروجی چند بار ساخت را با SHA-256 مقایسه کنید.
+
+## ۷. جست‌وجوی دانش
+
+نمونه‌های زیر از ریشه مخزن اجرا می‌شوند:
 
 ```bash
-# Exact fault code lookup (punctuation-safe FTS5 sanitization)
+# جست‌وجوی کد خطای دقیق
 python3 research/rag/query_rag.py --query "HMS_0700-0100-0002-0002" --domain manufacturer --top-k 3
 
-# Protocol + technology faceted search
+# جست‌وجوی پروتکل و فناوری
 python3 research/rag/query_rag.py --query "WebSocket file upload" --tech msla --protocol sdcp --json
 
-# Metadata-only fault prefix lookup
-python3 research/rag/query_rag.py --fault-prefix HMS_ --top-k 5 --json
-
-# Academic paper & architectural report retrieval
+# جست‌وجو در مقالات
 python3 research/rag/query_rag.py --query "overhang support bridging" --domain paper --top-k 3
+
+# جست‌وجو در گزارش معماری
 python3 research/rag/query_rag.py --query "checks.py probe.py" --domain report --top-k 3
 ```
 
-Supported flags: `--query`, `--domain` (`software|manufacturer|paper|report`), `--tech` (`fdm|msla|sla|sls`), `--manufacturer`, `--protocol`, `--category`, `--fault-prefix`, `--top-k` (default `5`), `--db`, `--json`.
+فیلترهای موجود در نسخه فعلی شامل دامنه‌های `software`، `manufacturer`، `paper` و `report` و فیلترهای مرتبط با فناوری، سازنده، پروتکل، دسته‌بندی و پیشوند کد خطا هستند. برای فهرست کامل گزینه‌ها از دستور زیر استفاده کنید:
 
-### Python API
+```bash
+python3 research/rag/query_rag.py --help
+```
+
+### استفاده از Python API
 
 ```python
-from research.rag.query_rag import query_kb, search  # `search` is an alias for `query_kb`
+from research.rag.query_rag import query_kb
 
-resp = search(
-    "Bambu Lab MQTTS FTPS LiDAR",
+response = query_kb(
+    "Bambu Lab MQTTS FTPS",
     domain="manufacturer",
     tech="fdm",
     top_k=3,
 )
-for hit in resp["results"]:
+
+for hit in response["results"]:
     print(hit["entity_id"], hit["score"], hit["source_url"])
 ```
 
-**Hybrid Scoring & Safety:**
-1. Query tokens are sanitized and phrase-quoted for FTS5 `MATCH` (`"tok1" OR "tok2"`) so fault codes (`HMS_0700-0100-0002-0002`, `#31208`, `ER18`), operators (`c++`, `AND`, `OR`, `NOT`), and empty/missing queries never raise `sqlite3.OperationalError`.
-2. Candidates are ranked with `0.55 * norm(BM25) + 0.45 * tfidf_cosine + exact_match_bonus` using `chunks_fts` (`porter unicode61`) and `vocab_idf`, achieving `p95 < 100 ms` (typically `10–65 ms`).
+امتیازدهی ترکیبی از بازیابی متنی BM25 و شباهت TF-IDF استفاده می‌کند. امتیاز بالا به معنی اثبات صحت مهندسی پاسخ نیست؛ نتیجه باید با منبع اصلی و نسخه نرم‌افزار یا سخت‌افزار تطبیق داده شود.
 
----
-
-## 5. Automated Validation (`validate_kb.py`)
+## ۸. اعتبارسنجی و کنترل کیفیت
 
 ```bash
-# Default validation (uses jsonschema if installed, else stdlib fallback)
+# اجرای اعتبارسنجی
 python3 research/scripts/validate_kb.py
 
-# Structured JSON output
+# خروجی ساخت‌یافته
 python3 research/scripts/validate_kb.py --json
 
-# Pure-stdlib Draft 2020-12 validator check (zero external Python dependencies)
+# اجرای مسیر استاندارد کتابخانه Python
 python3 research/scripts/validate_kb.py --stdlib-only --json
 
-# Rebuild DB, verify bit-identical determinism, and run all 5 stages
+# بازسازی RAG و اجرای کنترل‌های مرتبط
 python3 research/scripts/validate_kb.py --rebuild-rag
 ```
 
-Validation stages (exits `0` only if all pass):
-1. **Schemas:** Parses and validates all 4 Draft 2020-12 schemas.
-2. **Corpus Invariants:** Validates all `59 + 22 + 49` records, unique IDs, `source_verified == true`, non-empty trimmed strings, uniform `^https?://[^\s]+$` + `urlparse` URLs, and DOI/arXiv citations.
-3. **Secret Scan:** Scans all text files in `research/` for API keys/tokens/UUIDv4 secrets without ever printing matched secret text.
-4. **RAG DB & Repo Isolation:** Verifies `PRAGMA integrity_check`, `kb_manifest` parity, validates **all 448 chunk rows** against `rag_chunks.schema.json` + `content_hash`, checks `< 2 MiB` DB size and zero `.pdf`/`.html` dumps, and verifies Cargo `default-members`, `package.json`, and `.gitignore` isolation.
-5. **RAG Retrieval Suite:** Runs sample queries across all 4 domains, metadata filters, fault codes, diacritics, whitespace/punctuation/empty/missing edge cases, and enforces `p95 < 100 ms`.
+کنترل‌ها شامل موارد زیر هستند:
+
+1. خوانایی و اعتبار Schemaها.
+2. صحت ساختار رکوردها، شناسه‌های یکتا و ارجاعات.
+3. اسکن فایل‌های متنی برای الگوهای احتمالی Secret؛ متن محرمانه نباید در خروجی چاپ شود.
+4. بررسی SQLite، Manifest، Hash قطعه‌ها و محدودیت‌های جداسازی از بسته اصلی.
+5. اجرای مجموعه پرس‌وجوهای نمونه و حالت‌های مرزی مانند ورودی خالی، علائم نگارشی و کدهای خطا.
+
+## ۹. تحلیل کارایی
+
+گزارش [توجیه فنی و کارایی](analysis/efficiency_justification.md) مزایا و مرزهای استفاده از پایگاه دانش ساخت‌یافته را در برابر پاسخ‌گویی صرفاً مبتنی بر حدس مدل زبانی بررسی می‌کند.
+
+برای اجرای سنجش:
+
+```bash
+python3 research/scripts/bench_efficiency.py --json
+```
+
+این سنجش، هزینه ذخیره‌سازی، اندازه داده، زمان بازیابی و برخی هزینه‌های مرتبط با ابزارهای MCP را بررسی می‌کند. نتایج باید همراه با نسخه کد، محیط اجرا و تنظیمات ثبت شوند.
+
+## ۱۰. امنیت و نگهداری
+
+- فایل‌های `.env` و `.env.*` نباید خوانده، منتشر یا Commit شوند.
+- کلیدهای API را در Corpus، گزارش‌ها، Notebookها یا خروجی بنچمارک قرار ندهید.
+- اطلاعات سازنده یا پروتکل‌های مستندنشده را حدس نزنید؛ وضعیت نامشخص باید صریحاً ثبت شود.
+- پیش از افزودن رکورد جدید، منبع اولیه، تاریخ دسترسی، شناسه پایدار و Schema مربوطه را بررسی کنید.
+- فایل SQLite را از روی داده‌های متنی بازسازی کنید؛ تغییر دستی پایگاه داده توصیه نمی‌شود.
+
+## ۱۱. ارتباط با Forma و افزونه چاپ سه‌بعدی
+
+این پایگاه دانش یک ابزار پژوهشی و پشتیبان تصمیم‌گیری برای مسیر توسعه `forma-print` است. این بخش جایگزین هندسه‌سنجی قطعی، آزمون فیزیکی، بررسی سازگاری چاپگر یا تأیید استانداردهای تولید نیست.
+
+## تصاویر و دیاگرام‌های راهنما
+
+<p align="center"><img src="../Images/GitHub-Assets/MES-Section-Header.svg" width="100%" alt="MES section header"></p>
+
+- [ساختار Corpus و Schemaها](../research/)
+- [تحلیل کارایی](analysis/efficiency_justification.md)
+- [مستندات اصلی Forma](../docs/README.md)
+
+## تهیه و تدوین
+
+**معمار الکترونیک صنعت | MEMAR ELECTRONIC SANAT (MES)**  
+همراه شما در مسیر طراحی و ساخت مدارهای مطمئن
+
+- GitHub: [MEMAR-ELECTRONIC-SANAT](https://github.com/MEMAR-ELECTRONIC-SANAT)
+- Telegram: [@Memar_Electronic](https://t.me/Memar_Electronic)
+- Instagram: [Memar.Electronic](https://www.instagram.com/Memar.Electronic)
+- Email: [Memari.h@gmail.com](mailto:Memari.h@gmail.com)
+
+</div>
 
 ---
 
-## 6. Efficiency Benchmark & Justification Analysis (M3 / R5)
+# English Documentation
 
-- **Analysis Report:** [`analysis/efficiency_justification.md`](analysis/efficiency_justification.md) — 4-axis comparison (`Accuracy & Hallucination Mitigation`, `Latency`, `Token & Compute Cost`, `Deterministic Geometry & Printer-API Verification`) vs. frontier LLM guesswork, plus explicit non-replacement architectural boundaries.
-- **Reproducible Benchmark (`bench_efficiency.py`):** Measures binary/KB footprints, `o200k_base` MCP schema & tool-call tokens, CLI DFM/orient/`.3mf`/`.step` `p50`/`p95` latencies, and 18-query RAG compression offline in `tempfile.TemporaryDirectory()`:
-  ```bash
-  python3 research/scripts/bench_efficiency.py --json
-  ```
+## 1. Purpose
 
----
+The `research/` directory is an isolated research workspace for structured evidence related to 3D printing, mesh processing, printer ecosystems, agentic CAD, and the optional `forma-print` direction. It converts source material into validated records and a locally searchable knowledge base.
 
-## 7. Secret & Environment Hygiene
+It is not part of the production runtime and should not add dependencies or payload to the core CLI, WASM, MCP server, or npm package.
 
-- `.env` and `.env.*` are gitignored in `.gitignore` and must never be read, printed, or committed.
-- All RAG builds, queries, and validation checks run **100% offline** with zero API keys or network calls.
+## 2. Architecture and repository layout
+
+- **Workspace isolation:** research assets remain outside the core Cargo workspace members and npm package file set.
+- **Offline retrieval:** the RAG builder and query tool use Python standard-library components for local operation.
+- **Structured source data:** JSONL corpora, JSON Schemas, Markdown reports, and a rebuildable SQLite index.
+- **Quality gates:** schema validation, corpus invariants, secret-pattern scanning, database integrity, repository isolation, and retrieval edge cases.
+
+| Directory | Responsibility |
+|---|---|
+| `corpus/` | Software, manufacturer, and academic-paper records |
+| `schemas/` | JSON Schema contracts |
+| `reports/` | Primary-source inspection reports |
+| `analysis/` | Efficiency and architectural justification |
+| `rag/` | SQLite FTS5/TF-IDF builder and query API |
+| `scripts/` | Validation and efficiency benchmarks |
+
+```mermaid
+flowchart TD
+  A[Technical sources] --> B[JSONL records]
+  B --> C[Schema and data validation]
+  C --> D[Normalization and chunking]
+  D --> E[SQLite FTS5 + TF-IDF]
+  E --> F[CLI / Python retrieval]
+  F --> G[Ranked results with source IDs]
+  C --> H[Validation report]
+```
+
+## 3. Current corpus
+
+The repository documentation currently describes:
+
+| Corpus | Records | Scope |
+|---|---:|---|
+| `software.jsonl` | 59 | Slicers, mesh tools, printer management, programmable CAD, and agentic tools |
+| `manufacturers.jsonl` | 22 | Printer vendors, protocols, connectivity, monitoring, and fault codes |
+| `papers.jsonl` | 49 | Mesh optimization and printability research |
+
+The NURB architecture inspection is maintained separately in `reports/`. Counts can change; use the current validator and database manifest as the authoritative version-specific record.
+
+## 4. Requirements
+
+- Python 3.
+- No third-party Python package is required for the standard RAG build and query path.
+- The validator can use `jsonschema` when available and provides a standard-library mode.
+- Additional benchmark dependencies are optional and should be installed only when running the corresponding benchmark.
+
+## 5. Build the knowledge base
+
+Run from the repository root:
+
+```bash
+python3 research/rag/build_rag.py
+```
+
+Useful options include `--db`, `--emit-chunks-jsonl`, `--chunks-jsonl`, `--check-size-mb`, and `--quiet`. The builder is designed to write atomically, run SQLite integrity checks, and enforce a configurable size limit. Compare SHA-256 hashes across repeated builds when testing deterministic output.
+
+## 6. Query the index
+
+```bash
+python3 research/rag/query_rag.py --query "HMS_0700-0100-0002-0002" --domain manufacturer --top-k 3
+python3 research/rag/query_rag.py --query "WebSocket file upload" --tech msla --protocol sdcp --json
+python3 research/rag/query_rag.py --query "overhang support bridging" --domain paper --top-k 3
+python3 research/rag/query_rag.py --query "checks.py probe.py" --domain report --top-k 3
+```
+
+Available domains are `software`, `manufacturer`, `paper`, and `report`. Additional filters cover technology, manufacturer, protocol, category, and fault-code prefix. Run `--help` for the exact options supported by the checked-out revision.
+
+### Python API
+
+```python
+from research.rag.query_rag import query_kb
+
+response = query_kb(
+    "Bambu Lab MQTTS FTPS",
+    domain="manufacturer",
+    tech="fdm",
+    top_k=3,
+)
+for hit in response["results"]:
+    print(hit["entity_id"], hit["score"], hit["source_url"])
+```
+
+Retrieval combines BM25-style full-text ranking and TF-IDF cosine similarity. Ranking is a discovery aid, not proof of engineering correctness. Verify critical claims against primary sources and the applicable hardware/software revision.
+
+## 7. Validation
+
+```bash
+python3 research/scripts/validate_kb.py
+python3 research/scripts/validate_kb.py --json
+python3 research/scripts/validate_kb.py --stdlib-only --json
+python3 research/scripts/validate_kb.py --rebuild-rag
+```
+
+The validation suite covers schemas, corpus invariants, secret-pattern scanning, SQLite integrity and repository isolation, plus retrieval tests for normal and edge-case queries.
+
+## 8. Efficiency analysis
+
+Read [efficiency_justification.md](analysis/efficiency_justification.md) for the design rationale and boundaries of a local structured knowledge base.
+
+Run:
+
+```bash
+python3 research/scripts/bench_efficiency.py --json
+```
+
+Record the code revision, environment, dependencies, and benchmark configuration alongside any published results.
+
+## 9. Security and maintenance
+
+- Never commit `.env` files, API keys, access tokens, or private logs.
+- Do not infer undocumented vendor protocols or fault-code meanings.
+- Add source URLs, stable identifiers, verification state, and schema-compliant fields to new records.
+- Rebuild the SQLite index from its source records instead of editing the database manually.
+- Treat retrieved content as evidence to inspect, not as an automatic manufacturing approval.
+
+## 10. Relationship to Forma
+
+This knowledge base supports research and planning for the optional `forma-print` direction. It does not replace geometric validation, physical print tests, printer compatibility checks, or standards compliance work.
+
+## Images and diagrams
+
+<p align="center"><img src="../Images/GitHub-Assets/MES-Section-Header.svg" width="100%" alt="MES section header"></p>
+
+- [Research workspace](../research/)
+- [Efficiency analysis](analysis/efficiency_justification.md)
+- [Forma documentation index](../docs/README.md)
+
+## Prepared and maintained by
+
+**Memar Electronic Sanat (MES)**  
+*Your partner on the path to designing and building reliable circuits.*
+
+- GitHub: [MEMAR-ELECTRONIC-SANAT](https://github.com/MEMAR-ELECTRONIC-SANAT)
+- Telegram: [@Memar_Electronic](https://t.me/Memar_Electronic)
+- Instagram: [Memar.Electronic](https://www.instagram.com/Memar.Electronic)
+- Email: [Memari.h@gmail.com](mailto:Memari.h@gmail.com)
+
+<p align="center"><img src="../Images/GitHub-Assets/MES_Animated_Logo_640x480.svg" width="150" alt="MES Animated Logo"></p>
