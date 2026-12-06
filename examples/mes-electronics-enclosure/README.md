@@ -1,6 +1,6 @@
 # MES Example — Electronic Enclosure
 
-This example is a starter Forma-Pipe model for an electronics enclosure. It is intentionally a geometry workflow example, not a production-ready enclosure design.
+This example is a starter Forma-Pipe model for an electronics enclosure. It is intentionally a geometry workflow example, not a production-ready enclosure design. The open-top shell is an intentionally open surface, so strict watertight validation is not applicable; use `--no-strict` for this model.
 
 ## Files
 
@@ -24,6 +24,6 @@ npx -y forma-3d eval --strict \
 - Four nominal mounting-hole locations.
 - Vertical corner bevels.
 
-Check the actual resulting dimensions and geometry before using this as a manufacturing source. The hole pattern and wall clearances are illustrative and must be adapted to the PCB, connector, screw, and manufacturing requirements.
+The repository workflow builds Forma, evaluates this model, and generates PNG/SVG previews under `Images/Examples/enclosure/` after a successful run. Check the actual resulting dimensions and geometry before using this as a manufacturing source. The hole pattern and wall clearances are illustrative and must be adapted to the PCB, connector, screw, and manufacturing requirements.
 
 See [MES AI workflow](../../docs/fa/how-to/ai-workflow.md) and [Forma API reference](../../docs/fa/reference/apis.md).
