@@ -8,7 +8,7 @@
 
 ![پیش‌نمایش صفحه نصب](../../Images/Examples/mounting-plate/mounting-plate.png)
 
-[مشاهده نقشه SVG سه‌نما](../../Images/Examples/mounting-plate/mounting-plate.svg)
+[دریافت مدل سه‌بعدی GLB](../../Images/Examples/mounting-plate/mounting-plate.glb) · [مشاهده نقشه SVG سه‌نما](../../Images/Examples/mounting-plate/mounting-plate.svg)
 
 ## مشخصات مدل
 
@@ -57,7 +57,7 @@ A simple millimeter-based plate demonstrating Boolean cuts, edge beveling, and s
 
 ![Forma-generated mounting plate preview](../../Images/Examples/mounting-plate/mounting-plate.png)
 
-[Open the three-view SVG drawing](../../Images/Examples/mounting-plate/mounting-plate.svg)
+[Download the GLB model](../../Images/Examples/mounting-plate/mounting-plate.glb) · [Open the three-view SVG drawing](../../Images/Examples/mounting-plate/mounting-plate.svg)
 
 ## Model specifications
 
