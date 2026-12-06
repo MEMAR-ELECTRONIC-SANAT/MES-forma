@@ -579,13 +579,13 @@ README هر شاخه باید همراه همان شاخه به‌روزرسان
 
 ![پیش‌نمایش تولیدشده با Forma از محفظه الکترونیکی](Images/Examples/enclosure/enclosure.png)
 
-[مشاهده نقشه SVG محفظه](Images/Examples/enclosure/enclosure.svg)
+[دریافت مدل GLB محفظه](Images/Examples/enclosure/enclosure.glb) · [مشاهده نقشه SVG محفظه](Images/Examples/enclosure/enclosure.svg)
 
 **پیش‌نمایش واقعی صفحه نصب**
 
 ![پیش‌نمایش تولیدشده با Forma از صفحه نصب](Images/Examples/mounting-plate/mounting-plate.png)
 
-[مشاهده نقشه SVG صفحه نصب](Images/Examples/mounting-plate/mounting-plate.svg)
+[دریافت مدل GLB صفحه نصب](Images/Examples/mounting-plate/mounting-plate.glb) · [مشاهده نقشه SVG صفحه نصب](Images/Examples/mounting-plate/mounting-plate.svg)
 
 فایل‌های GLB نیز به‌عنوان Artifact اجرای GitHub Actions در دسترس‌اند. گردش‌کار خودکار، Build موتور، اجرای مدل‌ها، بررسی امضای فایل‌های GLB/PNG/SVG و ثبت پیش‌نمایش‌ها در مخزن را انجام می‌دهد. محفظه Open-Top عمداً با `--no-strict` اجرا می‌شود؛ صفحه نصب با `--strict` بررسی می‌شود.
 
@@ -1142,13 +1142,13 @@ Two editable starter models are available under `examples/`. The previews below 
 
 ![Forma-generated electronic enclosure preview](Images/Examples/enclosure/enclosure.png)
 
-[Open enclosure SVG drawing](Images/Examples/enclosure/enclosure.svg)
+[Download enclosure GLB](Images/Examples/enclosure/enclosure.glb) · [Open enclosure SVG drawing](Images/Examples/enclosure/enclosure.svg)
 
 **Actual Forma preview — mounting plate**
 
 ![Forma-generated mounting plate preview](Images/Examples/mounting-plate/mounting-plate.png)
 
-[Open mounting plate SVG drawing](Images/Examples/mounting-plate/mounting-plate.svg)
+[Download mounting plate GLB](Images/Examples/mounting-plate/mounting-plate.glb) · [Open mounting plate SVG drawing](Images/Examples/mounting-plate/mounting-plate.svg)
 
 GLB files are also available as artifacts from the GitHub Actions run. The workflow builds the engine, evaluates both models, verifies GLB/PNG/SVG file signatures, and commits the previews to the repository. The intentionally open-top enclosure uses `--no-strict`; the mounting plate is evaluated with `--strict`.
 
