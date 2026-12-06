@@ -568,6 +568,15 @@ README هر شاخه باید همراه همان شاخه به‌روزرسان
 
 در بازنشر یا توزیع نسخه تغییر‌یافته، الزامات GPL، اعلان‌های حقوقی و کد منبع متناظر را رعایت کنید. تغییرات MES باید با شرح روشن، تاریخ و Commit مشخص شوند.
 
+## نمونه پروژه‌های MES
+
+دو مدل آغازین قابل ویرایش در پوشه `examples/` قرار گرفته‌اند:
+
+- [محفظه الکترونیکی](examples/mes-electronics-enclosure/README.md): پوسته اولیه ۸۰×۵۰×۲۵ میلی‌متر با محل‌های نصب نمونه.
+- [صفحه نصب](examples/mes-mounting-plate/README.md): صفحه سوراخ‌دار با واحد میلی‌متر.
+
+برای تولید فایل‌های GLB، PNG و SVG، دستورهای README هر مثال را اجرا کنید. فایل‌های تصویری واقعی حاصل از اجرای موتور در این Commit قرار نگرفته‌اند؛ تا پیش از اجرای محلی و بازبینی خروجی، نباید تصویر مفهومی را به‌عنوان Render واقعی Forma معرفی کرد.
+
 ## ۱۲. تهیه و تدوین
 
 **معمار الکترونیک صنعت | MEMAR ELECTRONIC SANAT (MES)**  
@@ -1109,6 +1118,15 @@ This repository is forked from [Forma](https://github.com/wrong-nebula/forma).
 - License file: [LICENSE](LICENSE)
 
 When redistributing modified versions, comply with GPL requirements, preserve legal notices, and provide the corresponding source code. MES-specific changes should be identified with clear descriptions, dates, and commits.
+
+## MES Example Projects
+
+Two editable starter models are available under `examples/`:
+
+- [Electronic enclosure](examples/mes-electronics-enclosure/README.md): an 80 × 50 × 25 mm starter shell with illustrative mounting locations.
+- [Mounting plate](examples/mes-mounting-plate/README.md): a hole-pattern plate authored in millimeters.
+
+Run each example's README commands to generate GLB, PNG, and SVG files. Actual engine-rendered preview images are not committed in this change; do not present conceptual artwork as a verified Forma render before running and reviewing the model.
 
 ## 12. Prepared and Maintained By
 
