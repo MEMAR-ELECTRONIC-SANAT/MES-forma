@@ -10,7 +10,7 @@
 **معمار الکترونیک صنعت | MEMAR ELECTRONIC SANAT (MES)**  
 همراه شما در مسیر طراحی و ساخت مدارهای مطمئن
 
-[مخزن MES-forma](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma) · [پروژه اصلی Forma](https://github.com/wrong-nebula/forma) · [مستندات فنی](docs/README.md)
+[مخزن MES-forma](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma) · [پروژه اصلی Forma](https://github.com/wrong-nebula/forma) · [مستندات فنی](docs/README.md) · [مستندات فارسی](docs/fa/README.md)
 
 **شاخه مستندشده:** `main`
 
@@ -596,7 +596,7 @@ README هر شاخه باید همراه همان شاخه به‌روزرسان
 **MEMAR ELECTRONIC SANAT (MES)**  
 *Your partner on the path to designing and building reliable circuits.*
 
-[ MES-forma repository](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma) · [Upstream Forma](https://github.com/wrong-nebula/forma) · [Technical documentation](docs/README.md)
+[ MES-forma repository](https://github.com/MEMAR-ELECTRONIC-SANAT/MES-forma) · [Upstream Forma](https://github.com/wrong-nebula/forma) · [Technical documentation](docs/README.md) · [Persian documentation](docs/fa/README.md)
 
 **Documented branch:** `main`
 
