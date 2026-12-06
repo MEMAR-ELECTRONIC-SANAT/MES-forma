@@ -8,7 +8,7 @@
 
 ![پیش‌نمایش محفظه الکترونیکی](../../Images/Examples/enclosure/enclosure.png)
 
-[مشاهده نقشه SVG سه‌نما](../../Images/Examples/enclosure/enclosure.svg)
+[دریافت مدل سه‌بعدی GLB](../../Images/Examples/enclosure/enclosure.glb) · [مشاهده نقشه SVG سه‌نما](../../Images/Examples/enclosure/enclosure.svg)
 
 ## مشخصات اولیه
 
@@ -57,7 +57,7 @@ This is a starter Forma-Pipe model for learning and adapting an electronics encl
 
 ![Forma-generated electronic enclosure preview](../../Images/Examples/enclosure/enclosure.png)
 
-[Open the three-view SVG drawing](../../Images/Examples/enclosure/enclosure.svg)
+[Download the GLB model](../../Images/Examples/enclosure/enclosure.glb) · [Open the three-view SVG drawing](../../Images/Examples/enclosure/enclosure.svg)
 
 ## Starter specifications
 
