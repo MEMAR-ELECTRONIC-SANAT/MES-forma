@@ -12,4 +12,4 @@ npx -y forma-3d eval --strict \
   mounting-plate.forma
 ```
 
-The example is illustrative. Confirm fastener clearances, edge distances, material thickness, and manufacturing tolerances for the real application.
+The repository workflow builds Forma, evaluates this model with strict manifold checks, and generates PNG/SVG previews under `Images/Examples/mounting-plate/` after a successful run. The example is illustrative. Confirm fastener clearances, edge distances, material thickness, and manufacturing tolerances for the real application.
