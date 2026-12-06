@@ -1,0 +1,96 @@
+name: MES example model validation
+
+on:
+  push:
+    paths:
+      - "examples/mes-electronics-enclosure/**"
+      - "examples/mes-mounting-plate/**"
+      - "crates/forma-core/**"
+      - "crates/forma-lang/**"
+      - "crates/forma-cli/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/mes-example-models.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mes-example-models-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-examples:
+    name: Build, validate and render MES examples
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build Forma CLI
+        run: cargo build --locked --release -p forma-cli
+
+      - name: Validate and render enclosure
+        run: |
+          mkdir -p artifacts/enclosure
+          target/release/forma eval --strict \
+            --out artifacts/enclosure/enclosure.glb \
+            --render artifacts/enclosure/enclosure.png \
+            --draw artifacts/enclosure/enclosure.svg \
+            examples/mes-electronics-enclosure/enclosure.forma
+
+      - name: Validate and render mounting plate
+        run: |
+          mkdir -p artifacts/mounting-plate
+          target/release/forma eval --strict \
+            --out artifacts/mounting-plate/mounting-plate.glb \
+            --render artifacts/mounting-plate/mounting-plate.png \
+            --draw artifacts/mounting-plate/mounting-plate.svg \
+            examples/mes-mounting-plate/mounting-plate.forma
+
+      - name: Verify generated artifact signatures
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+
+          files = [
+              Path("artifacts/enclosure/enclosure.glb"),
+              Path("artifacts/enclosure/enclosure.png"),
+              Path("artifacts/enclosure/enclosure.svg"),
+              Path("artifacts/mounting-plate/mounting-plate.glb"),
+              Path("artifacts/mounting-plate/mounting-plate.png"),
+              Path("artifacts/mounting-plate/mounting-plate.svg"),
+          ]
+          for path in files:
+              assert path.is_file() and path.stat().st_size > 100, f"missing or empty: {path}"
+
+          for path in (files[0], files[3]):
+              data = path.read_bytes()
+              assert data[:4] == b"glTF", f"invalid GLB magic: {path}"
+              assert struct.unpack("<I", data[4:8])[0] == 2, f"unsupported GLB version: {path}"
+
+          for path in (files[1], files[4]):
+              assert path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), f"invalid PNG: {path}"
+
+          for path in (files[2], files[5]):
+              text = path.read_text(encoding="utf-8")
+              assert "<svg" in text and "</svg>" in text, f"invalid SVG: {path}"
+
+          print("PASS: both models produced non-empty GLB, PNG and SVG artifacts with valid signatures")
+          PY
+
+      - name: Upload real Forma renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: mes-forma-example-renders
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
