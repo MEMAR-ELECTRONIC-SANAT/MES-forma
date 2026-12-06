@@ -216,3 +216,28 @@ npx -y forma-3d spec --gbnf > forma_pipe.gbnf
 - [راهنمای نصب Agent](../../agent-setup.md)
 
 </div>
+
+## ۷. اتصال به ChatGPT
+
+**نکته سازگاری:** سرور فعلی Forma با انتقال STDIO اجرا می‌شود. ChatGPT Web اتصال مستقیم به Process محلی STDIO را نمی‌پذیرد؛ برای اتصال از یکی از مسیرهای زیر استفاده کنید:
+
+1. **Secure MCP Tunnel:** سرور محلی `forma-mcp` را با ابزار Tunnel رسمی OpenAI در دسترس ChatGPT قرار دهید. این روش نیازی به انتشار مستقیم سرور در اینترنت عمومی ندارد، اما به تنظیم Tunnel، شناسه `tunnel_id` و مجوزهای لازم نیاز دارد.
+2. **Remote MCP Server:** یک سرویس MCP سازگار با انتقال Streamable HTTP یا SSE را روی HTTPS میزبانی کنید. صرفاً اجرای `forma-server` کافی نیست؛ آن سرویس HTTP مربوط به API Forma است و به‌خودی‌خود MCP endpoint محسوب نمی‌شود. برای این مسیر باید Bridge یا پیاده‌سازی Remote MCP جداگانه ایجاد شود.
+
+### مراحل اتصال در ChatGPT Web
+
+1. در محیط ChatGPT به بخش **Plugins** بروید.
+2. گزینه افزودن را انتخاب و **Add custom MCP server** را باز کنید.
+3. نام اتصال را مثلاً `Forma MES` قرار دهید.
+4. در بخش Connection، نشانی HTTPS سرور MCP یا گزینه Tunnel و شناسه Tunnel را وارد کنید.
+5. روش Authentication را مطابق پیکربندی سرور تعیین کنید.
+6. هشدار امنیتی را بخوانید و اتصال را ایجاد کنید.
+7. Plugin/App ایجادشده را نصب کنید؛ سپس در گفت‌وگوی جدید با `@` آن را انتخاب و ابزارها را آزمایش کنید.
+
+دسترسی به Custom MCP و سطح مجوز ابزارها به نوع حساب و سیاست Workspace وابسته است. طبق مستندات فعلی OpenAI، قابلیت کامل اتصال سفارشی برای Business و Enterprise/Edu ارائه می‌شود؛ در Pro دسترسی سفارشی محدود به ابزارهای Read/Fetch است. قبل از طراحی گردش‌کارهای نوشتنی مانند Export، دسترسی واقعی حساب و Workspace را بررسی کنید.
+
+منابع رسمی و به‌روز:
+- [اتصال سرور MCP سفارشی به ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+- [افزودن سرور MCP سفارشی](https://developers.openai.com/api/docs/guides/custom-mcp-server)
+- [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels)
+
