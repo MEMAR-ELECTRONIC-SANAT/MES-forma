@@ -1,6 +1,6 @@
 units("mm")
 
-// MES starter enclosure — verify all dimensions and clearances before manufacture.
+// MES starter enclosure - verify all dimensions and clearances before manufacture.
 enclosure = box(80, 50, 25, z0=0)
   | bevel(vertical, 2, segs=3)
   | shell(2, open_top=true)
