@@ -550,11 +550,11 @@ cargo test --workspace
 
 ## ۱۰. شاخه‌های مخزن
 
-- `main`: شاخه اصلی و مبنای مستندات عمومی.
-- `chore/w4-gemini4-defaults`: شاخه تغییرات مرتبط با تنظیمات پیش‌فرض W4/Gemini 4؛ وضعیت دقیق تغییرات را از تاریخچه Commit همان شاخه دنبال کنید.
-- `fix/audit-hardening`: شاخه اصلاحات و سخت‌سازی مرتبط با Audit؛ وضعیت دقیق تغییرات را از تاریخچه Commit همان شاخه دنبال کنید.
+- `main`: شاخه اصلی و مبنای مستندات عمومی؛ راهنماهای Goal Planner و Rigid Stack نیز در همین شاخه ثبت شده‌اند.
+- `chore/w4-gemini4-defaults`: شاخه توسعه مرتبط با تنظیمات W4/Gemini 4.
+- `fix/audit-hardening`: شاخه توسعه شامل اصلاحات و سخت‌سازی مرتبط با Audit.
 
-README هر شاخه باید همراه همان شاخه به‌روزرسانی شود؛ قابلیت‌هایی که فقط در یک شاخه وجود دارند نباید به‌عنوان قابلیت قطعی شاخه دیگر معرفی شوند.
+**وضعیت همگام‌سازی:** هر دو شاخه توسعه نسبت به `main` تاریخچه واگرا و تغییرات قابل‌توجهی دارند؛ بنابراین محتوای آن‌ها هنوز بخشی از `main` محسوب نمی‌شود. پیش از ادغام، باید Commitها و تغییرات هر شاخه جداگانه بازبینی و با نسخه فعلی `main` تطبیق داده شوند. README هر شاخه نیز باید فقط قابلیت‌های همان شاخه را توصیف کند.
 
 ## ۱۱. پروژه اصلی، انتساب و مجوز
 
@@ -571,6 +571,11 @@ README هر شاخه باید همراه همان شاخه به‌روزرسان
 ## نمونه پروژه‌های MES
 
 دو مدل آغازین قابل ویرایش در پوشه `examples/` قرار گرفته‌اند و پیش‌نمایش‌های زیر مستقیماً با موتور Forma تولید شده‌اند:
+
+### نمونه‌های گردش‌کار هوش مصنوعی و هماهنگی موتورها
+
+- [برنامه‌ریز هدف – راهنمای فارسی](examples/goal-planner/README.fa.md) · [راهنمای انگلیسی](examples/goal-planner/README.md): هماهنگ‌سازی Forma، Hullyeah، BoneDry و Jolteon بر اساس Goalها و گراف وابستگی.
+- [دستور ساخت اسمبلی صلب – راهنمای فارسی](examples/rigid-stack/README.fa.md) · [راهنمای انگلیسی](examples/rigid-stack/README.md): نمونه عملی ساخت، آماده‌سازی Mesh، متحرک‌سازی و رندر اسمبلی مکانیکی.
 
 - [محفظه الکترونیکی](examples/mes-electronics-enclosure/README.md): پوسته اولیه ۸۰×۵۰×۲۵ میلی‌متر با محل‌های نصب نمونه.
 - [صفحه نصب](examples/mes-mounting-plate/README.md): صفحه سوراخ‌دار با واحد میلی‌متر.
@@ -1113,11 +1118,11 @@ For benchmark dependencies and individual scripts, read [bench/README.md](bench/
 
 ## 10. Repository Branches
 
-- `main`: Main branch and public documentation baseline.
-- `chore/w4-gemini4-defaults`: Work related to W4/Gemini 4 defaults; consult that branch's commit history for exact changes.
-- `fix/audit-hardening`: Audit-related fixes and hardening; consult that branch's commit history for exact changes.
+- `main`: Main branch and public documentation baseline; the Goal Planner and Rigid Stack guides are also documented here.
+- `chore/w4-gemini4-defaults`: Development branch for W4/Gemini 4 default-related changes.
+- `fix/audit-hardening`: Development branch containing audit-related fixes and hardening.
 
-Keep each branch's README synchronized with its own code. Features available only in one branch must not be presented as confirmed features of another branch.
+**Synchronization status:** Both development branches have diverged substantially from `main`; their changes are not part of `main`. Review and reconcile their commits against the current `main` before merging. Keep each branch's README synchronized with its own code, and do not describe branch-only features as confirmed capabilities of another branch.
 
 ## 11. Upstream Attribution and License
 
@@ -1134,6 +1139,11 @@ When redistributing modified versions, comply with GPL requirements, preserve le
 ## MES Example Projects
 
 Two editable starter models are available under `examples/`. The previews below were generated directly by the Forma engine:
+
+### AI Workflow and Multi-Engine Coordination Examples
+
+- [Goal Planner — English guide](examples/goal-planner/README.md) · [Persian guide](examples/goal-planner/README.fa.md): coordinate Forma, Hullyeah, BoneDry and Jolteon from requested goals and their dependency graph.
+- [Rigid Assembly Recipe — English guide](examples/rigid-stack/README.md) · [Persian guide](examples/rigid-stack/README.fa.md): build, condition, animate and render a mechanical rigid assembly.
 
 - [Electronic enclosure](examples/mes-electronics-enclosure/README.md): an 80 × 50 × 25 mm starter shell with illustrative mounting locations.
 - [Mounting plate](examples/mes-mounting-plate/README.md): a hole-pattern plate authored in millimeters.
