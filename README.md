@@ -570,12 +570,24 @@ README هر شاخه باید همراه همان شاخه به‌روزرسان
 
 ## نمونه پروژه‌های MES
 
-دو مدل آغازین قابل ویرایش در پوشه `examples/` قرار گرفته‌اند:
+دو مدل آغازین قابل ویرایش در پوشه `examples/` قرار گرفته‌اند و پیش‌نمایش‌های زیر مستقیماً با موتور Forma تولید شده‌اند:
 
 - [محفظه الکترونیکی](examples/mes-electronics-enclosure/README.md): پوسته اولیه ۸۰×۵۰×۲۵ میلی‌متر با محل‌های نصب نمونه.
 - [صفحه نصب](examples/mes-mounting-plate/README.md): صفحه سوراخ‌دار با واحد میلی‌متر.
 
-برای تولید فایل‌های GLB، PNG و SVG، دستورهای README هر مثال را اجرا کنید. فایل‌های تصویری واقعی حاصل از اجرای موتور در این Commit قرار نگرفته‌اند؛ تا پیش از اجرای محلی و بازبینی خروجی، نباید تصویر مفهومی را به‌عنوان Render واقعی Forma معرفی کرد.
+**پیش‌نمایش واقعی محفظه الکترونیکی**
+
+![پیش‌نمایش تولیدشده با Forma از محفظه الکترونیکی](Images/Examples/enclosure/enclosure.png)
+
+[مشاهده نقشه SVG محفظه](Images/Examples/enclosure/enclosure.svg)
+
+**پیش‌نمایش واقعی صفحه نصب**
+
+![پیش‌نمایش تولیدشده با Forma از صفحه نصب](Images/Examples/mounting-plate/mounting-plate.png)
+
+[مشاهده نقشه SVG صفحه نصب](Images/Examples/mounting-plate/mounting-plate.svg)
+
+فایل‌های GLB نیز به‌عنوان Artifact اجرای GitHub Actions در دسترس‌اند. گردش‌کار خودکار، Build موتور، اجرای مدل‌ها، بررسی امضای فایل‌های GLB/PNG/SVG و ثبت پیش‌نمایش‌ها در مخزن را انجام می‌دهد. محفظه Open-Top عمداً با `--no-strict` اجرا می‌شود؛ صفحه نصب با `--strict` بررسی می‌شود.
 
 ## ۱۲. تهیه و تدوین
 
@@ -1121,12 +1133,24 @@ When redistributing modified versions, comply with GPL requirements, preserve le
 
 ## MES Example Projects
 
-Two editable starter models are available under `examples/`:
+Two editable starter models are available under `examples/`. The previews below were generated directly by the Forma engine:
 
 - [Electronic enclosure](examples/mes-electronics-enclosure/README.md): an 80 × 50 × 25 mm starter shell with illustrative mounting locations.
 - [Mounting plate](examples/mes-mounting-plate/README.md): a hole-pattern plate authored in millimeters.
 
-Run each example's README commands to generate GLB, PNG, and SVG files. Actual engine-rendered preview images are not committed in this change; do not present conceptual artwork as a verified Forma render before running and reviewing the model.
+**Actual Forma preview — electronic enclosure**
+
+![Forma-generated electronic enclosure preview](Images/Examples/enclosure/enclosure.png)
+
+[Open enclosure SVG drawing](Images/Examples/enclosure/enclosure.svg)
+
+**Actual Forma preview — mounting plate**
+
+![Forma-generated mounting plate preview](Images/Examples/mounting-plate/mounting-plate.png)
+
+[Open mounting plate SVG drawing](Images/Examples/mounting-plate/mounting-plate.svg)
+
+GLB files are also available as artifacts from the GitHub Actions run. The workflow builds the engine, evaluates both models, verifies GLB/PNG/SVG file signatures, and commits the previews to the repository. The intentionally open-top enclosure uses `--no-strict`; the mounting plate is evaluated with `--strict`.
 
 ## 12. Prepared and Maintained By
 
