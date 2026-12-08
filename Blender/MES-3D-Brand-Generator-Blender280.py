@@ -52,7 +52,7 @@ if not imported:
     raise RuntimeError("The SVG importer did not create curve objects.")
 
 # Scale the imported outline uniformly to a known width and center it.
-bpy.context.scene.objects.active = imported[0]
+bpy.context.view_layer.objects.active = imported[0]
 bpy.ops.object.select_all(action='DESELECT')
 for obj in imported:
     obj.select = True
@@ -82,7 +82,7 @@ iran.data.materials.append(mat_map)
 # Convert the extruded curve to mesh so it can be exported to mesh formats.
 bpy.ops.object.select_all(action='DESELECT')
 iran.select = True
-bpy.context.scene.objects.active = iran
+bpy.context.view_layer.objects.active = iran
 bpy.ops.object.convert(target='MESH')
 iran = bpy.context.object
 iran.name = "MES_Iran_Extruded_Mesh"
@@ -98,7 +98,7 @@ def add_text(name, body, location, size, material_ref, align='CENTER'):
     curve.bevel_depth = TEXT_BEVEL
     curve.bevel_resolution = 3
     obj = bpy.data.objects.new(name, curve)
-    bpy.context.scene.objects.link(obj)
+    bpy.context.collection.objects.link(obj)
     obj.location = location
     obj.data.materials.append(material_ref)
     return obj
@@ -163,7 +163,7 @@ camera.data.lens = 48
 bpy.context.scene.camera = camera
 
 def area_light(name, location, energy, size):
-    bpy.ops.object.lamp_add(type='AREA', location=location)
+    bpy.ops.object.light_add(type='AREA', location=location)
     lamp = bpy.context.object
     lamp.name = name
     lamp.data.energy = energy
@@ -175,7 +175,7 @@ area_light("MES_Fill_Light", (-7.0, 2.0, 6.0), 900, 6.0)
 area_light("MES_Rim_Light", (5.0, 5.0, 8.0), 1200, 5.0)
 
 scene = bpy.context.scene
-scene.render.engine = 'BLENDER_RENDER'
+scene.render.engine = 'BLENDER_WORKBENCH'
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 960
 scene.render.resolution_percentage = 75
